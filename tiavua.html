@@ -107,31 +107,6 @@
     background: linear-gradient(90deg, #b99550, var(--gold));
     transition: width 0.18s ease-out;
   }
-  .mode-tabs {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
-    margin-bottom: 16px; padding: 5px;
-    border-radius: 999px; background: #0b1020; border: 1px solid rgba(255,255,255,0.06);
-  }
-  .mode-tab {
-    min-height: 40px; padding: 6px 12px;
-    border: 0; border-radius: 999px; background: transparent;
-    color: var(--muted); font: inherit; font-size: 0.92rem; cursor: pointer;
-  }
-  .mode-tab[aria-selected="true"] { background: var(--gold); color: var(--bg); font-weight: 700; }
-  .mode-tab:not([aria-selected="true"]):hover { color: var(--text); }
-  #webcam-container { width: 100%; display: grid; place-items: center; }
-  #webcam-container[hidden] { display: none; }
-  #webcam-container canvas { display: block; width: 100%; max-width: 420px; height: auto; border-radius: 12px; }
-  .camera-button {
-    min-height: 44px; margin-top: 16px; padding: 9px 22px;
-    border: 1px solid var(--gold); border-radius: 999px;
-    background: var(--gold); color: var(--bg); font: inherit; font-weight: 700; cursor: pointer;
-  }
-  .camera-button:hover { background: #f0d49b; }
-  .camera-button.is-on { background: transparent; color: var(--gold); }
-  .camera-button:disabled { opacity: 0.6; cursor: wait; }
-  .mode-tab:focus-visible, .camera-button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-  [hidden] { display: none !important; }
   .disclaimer { margin-top: 24px; color: var(--muted); font-size: 0.82rem; line-height: 1.6; }
   footer {
     padding: 28px 16px; border-top: 1px solid rgba(255,255,255,0.06);
@@ -164,33 +139,22 @@
     <div class="wrap">
       <span class="tag">TEACHABLE MACHINE · IMAGE MODEL</span>
       <h1>AI로 <em>타오와 미셸</em>을<br>구별해 볼까요?</h1>
-      <p class="intro">카메라를 켜면 직접 학습한 이미지 모델이 화면을 분석해요. 결과는 재미와 참고를 위한 AI 추정입니다.</p>
+      <p class="intro">사진 파일을 올리면 직접 학습한 이미지 모델이 타오인지 미셸인지 분석해요. 결과는 재미와 참고를 위한 AI 추정입니다.</p>
     </div>
   </section>
 
   <section class="wrap classifier" aria-label="이미지 모델 체험">
     <div class="panel">
       <h2 class="panel-title">판별할 이미지</h2>
-      <div class="mode-tabs" role="tablist" aria-label="판별 방식">
-        <button type="button" class="mode-tab" id="tab-upload" role="tab" aria-selected="true" aria-controls="upload-controls">사진 올리기</button>
-        <button type="button" class="mode-tab" id="tab-camera" role="tab" aria-selected="false" aria-controls="camera-controls">카메라로 해보기</button>
-      </div>
       <div class="preview-frame">
         <p class="preview-placeholder" id="preview-placeholder">이미지 파일을 선택하면 여기에 미리보기가 표시됩니다.</p>
         <img id="preview-image" alt="선택한 이미지 미리보기" hidden>
-        <div id="webcam-container" hidden></div>
       </div>
-      <div id="upload-controls" role="tabpanel" aria-labelledby="tab-upload">
-        <label class="sr-only" for="image-input">판별할 이미지 파일</label>
-        <input class="file-input" id="image-input" type="file" accept="image/*">
-        <p class="file-note">JPG, PNG, WebP 등 이미지 파일을 선택하세요.</p>
-      </div>
-      <div id="camera-controls" role="tabpanel" aria-labelledby="tab-camera" hidden>
-        <button type="button" class="camera-button" id="camera-toggle">카메라 켜기</button>
-        <p class="file-note">카메라 권한을 허용하면 화면을 실시간으로 판별합니다. 타오나 미셸 사진을 카메라에 비춰 보세요.</p>
-      </div>
+      <label class="sr-only" for="image-input">판별할 이미지 파일</label>
+      <input class="file-input" id="image-input" type="file" accept="image/*">
+      <p class="file-note">JPG, PNG, WebP 등 이미지 파일을 선택하세요.</p>
       <p class="status" id="status-message" role="status" aria-live="polite">이미지 파일을 선택하면 분석을 시작합니다.</p>
-      <p class="privacy-note">사진과 카메라 화면은 이 브라우저 안에서만 분석하며, 저장하거나 서버로 업로드하지 않습니다.</p>
+      <p class="privacy-note">선택한 사진은 이 브라우저 안에서만 분석하며, 저장하거나 서버로 업로드하지 않습니다.</p>
     </div>
 
     <div class="panel">
@@ -198,7 +162,7 @@
       <p class="result-heading">가장 높은 예측 결과</p>
       <div class="top-result">
         <span class="top-class" id="top-class">아직 분석 전</span>
-        <span class="top-confidence" id="top-confidence">사진을 올리거나 카메라를 켜면 결과가 표시됩니다.</span>
+        <span class="top-confidence" id="top-confidence">이미지를 선택하면 결과가 표시됩니다.</span>
       </div>
       <div class="prediction-list" id="label-container" aria-live="off"></div>
       <p class="disclaimer">표시된 확률은 모델의 예측 점수이며 실제 인물이나 정체를 확정하지 않습니다. 조명, 각도, 배경에 따라 결과가 달라질 수 있어요.</p>
@@ -345,129 +309,6 @@
   }
 
   fileInput.addEventListener('change', handleImageSelection);
-
-  // ---- 사진 / 카메라 모드 전환 ----
-  const tabUpload = document.getElementById('tab-upload');
-  const tabCamera = document.getElementById('tab-camera');
-  const uploadControls = document.getElementById('upload-controls');
-  const cameraControls = document.getElementById('camera-controls');
-  const webcamContainer = document.getElementById('webcam-container');
-  const cameraToggle = document.getElementById('camera-toggle');
-
-  let webcam = null;
-  let webcamFrame = null;
-  let lastPredictionAt = 0;
-  let cameraStarting = false;
-
-  function resetResult(message) {
-    labelContainer.replaceChildren();
-    topClass.textContent = '아직 분석 전';
-    topConfidence.textContent = message;
-  }
-
-  function setMode(mode) {
-    const isCamera = mode === 'camera';
-    predictionRequest++;
-    tabUpload.setAttribute('aria-selected', String(!isCamera));
-    tabCamera.setAttribute('aria-selected', String(isCamera));
-    uploadControls.hidden = isCamera;
-    cameraControls.hidden = !isCamera;
-    previewImage.hidden = true;
-    previewPlaceholder.hidden = false;
-
-    if (isCamera) {
-      previewPlaceholder.textContent = '카메라 켜기를 누르면 여기에 카메라 화면이 표시됩니다.';
-      statusMessage.textContent = '카메라를 켜면 실시간 분석을 시작합니다.';
-      resetResult('카메라를 켜면 결과가 표시됩니다.');
-    } else {
-      stopCamera();
-      previewPlaceholder.textContent = '이미지 파일을 선택하면 여기에 미리보기가 표시됩니다.';
-      statusMessage.textContent = '이미지 파일을 선택하면 분석을 시작합니다.';
-      resetResult('이미지를 선택하면 결과가 표시됩니다.');
-    }
-  }
-
-  async function webcamLoop(timestamp) {
-    if (!webcam) return;
-    webcam.update();
-    // 매 프레임마다 예측하면 저사양 기기에서 느려지므로 약 0.2초 간격으로 예측합니다.
-    if (timestamp - lastPredictionAt > 200) {
-      lastPredictionAt = timestamp;
-      try {
-        renderPredictions(await model.predict(webcam.canvas));
-      } catch (error) {
-        console.error('Webcam prediction failed:', error);
-      }
-    }
-    if (webcam) webcamFrame = window.requestAnimationFrame(webcamLoop);
-  }
-
-  async function startCamera() {
-    if (webcam || cameraStarting) return;
-    cameraStarting = true;
-    cameraToggle.disabled = true;
-    try {
-      statusMessage.textContent = 'AI 모델을 불러오는 중이에요...';
-      const imageModel = await getModel();
-      statusMessage.textContent = '카메라 권한을 요청하고 있어요...';
-      const cam = new tmImage.Webcam(320, 320, true);
-      await cam.setup();
-      await cam.play();
-      if (tabCamera.getAttribute('aria-selected') !== 'true') {
-        cam.stop();
-        return;
-      }
-      webcam = cam;
-      webcamContainer.replaceChildren(webcam.canvas);
-      webcam.canvas.setAttribute('aria-label', '카메라 화면');
-      webcamContainer.hidden = false;
-      previewPlaceholder.hidden = true;
-      createPredictionRows(imageModel.getTotalClasses());
-      cameraToggle.textContent = '카메라 끄기';
-      cameraToggle.classList.add('is-on');
-      statusMessage.textContent = '실시간으로 분석하고 있어요. 얼굴이나 사진이 화면 가운데 오도록 맞춰 보세요.';
-      lastPredictionAt = 0;
-      webcamFrame = window.requestAnimationFrame(webcamLoop);
-    } catch (error) {
-      console.error('Camera start failed:', error);
-      const denied = error && (error.name === 'NotAllowedError' || error.name === 'SecurityError');
-      const missing = error && (error.name === 'NotFoundError' || error.name === 'OverconstrainedError');
-      statusMessage.textContent = denied
-        ? '카메라 권한이 거부되었어요. 브라우저 주소창의 권한 설정에서 카메라를 허용해 주세요.'
-        : missing
-          ? '사용할 수 있는 카메라를 찾지 못했어요. 사진 올리기로 체험해 주세요.'
-          : '카메라를 시작하지 못했어요. 다른 앱이 카메라를 쓰고 있지 않은지 확인해 주세요.';
-    } finally {
-      cameraStarting = false;
-      cameraToggle.disabled = false;
-    }
-  }
-
-  function stopCamera() {
-    if (webcamFrame) window.cancelAnimationFrame(webcamFrame);
-    webcamFrame = null;
-    if (webcam) {
-      webcam.stop();
-      webcam = null;
-    }
-    webcamContainer.replaceChildren();
-    webcamContainer.hidden = true;
-    cameraToggle.textContent = '카메라 켜기';
-    cameraToggle.classList.remove('is-on');
-  }
-
-  tabUpload.addEventListener('click', () => setMode('upload'));
-  tabCamera.addEventListener('click', () => setMode('camera'));
-  cameraToggle.addEventListener('click', () => {
-    if (webcam) {
-      stopCamera();
-      previewPlaceholder.hidden = false;
-      statusMessage.textContent = '카메라를 껐어요. 다시 켜면 분석을 이어갑니다.';
-    } else {
-      startCamera();
-    }
-  });
-  window.addEventListener('pagehide', stopCamera);
 </script>
 </body>
 </html>
