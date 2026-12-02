@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thiaoouba-message.pages.dev/sitemap.xml

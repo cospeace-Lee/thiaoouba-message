@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-adsense-account" content="ca-pub-5156727646191008">
+<meta name="description" content="브라우저에서 직접 사용하는 AI 이미지 분류 체험입니다. 예측 결과의 한계와 이미지 처리 방식을 안내합니다.">
+<title>AI로 타오·미셸 구별하기 | COSVIVA</title>
+<link rel="canonical" href="https://thiaoouba-message.pages.dev/tiavua.html">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5156727646191008" crossorigin="anonymous"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1424;
+    --bg-soft: #161d33;
+    --card: #1c2540;
+    --text: #e9ecf5;
+    --muted: #a9b1c8;
+    --gold: #e6c27a;
+    --gold-soft: rgba(230,194,122,0.15);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif;
+    line-height: 1.7;
+    word-break: keep-all;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { width: min(100% - 32px, 1040px); margin: 0 auto; }
+  header {
+    position: sticky; top: 0; z-index: 2;
+    background: rgba(15,20,36,0.9); backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .nav { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { color: var(--gold); font: 700 1.35rem 'Gowun Batang', serif; letter-spacing: 0.04em; }
+  .nav-links { display: flex; gap: 20px; color: var(--muted); font-size: 0.94rem; }
+  .nav-links a:hover { color: var(--text); }
+  .hero {
+    padding: 76px 0 52px; text-align: center;
+    background: radial-gradient(ellipse at 50% 0%, rgba(230,194,122,0.17), transparent 65%);
+  }
+  .tag {
+    display: inline-block; margin-bottom: 18px; padding: 5px 14px;
+    border: 1px solid var(--gold); border-radius: 999px;
+    color: var(--gold); font-size: 0.82rem; letter-spacing: 0.12em;
+  }
+  h1 { font: 700 clamp(2rem, 5vw, 3.1rem)/1.4 'Gowun Batang', serif; }
+  h1 em { color: var(--gold); font-style: normal; }
+  .intro { max-width: 650px; margin: 16px auto 0; color: var(--muted); }
+  main { padding-bottom: 72px; }
+  .classifier {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px; align-items: stretch;
+  }
+  .panel {
+    min-width: 0; padding: 24px;
+    border: 1px solid rgba(255,255,255,0.07); border-radius: 18px;
+    background: var(--card);
+  }
+  .panel-title { margin-bottom: 16px; font-size: 1.05rem; }
+  .preview-frame {
+    display: grid; place-items: center; min-height: 320px;
+    overflow: hidden; border-radius: 14px;
+    background: #0b1020; border: 1px solid rgba(255,255,255,0.06);
+  }
+  .preview-frame img { display: block; max-width: 100%; max-height: 420px; object-fit: contain; }
+  #preview-image[hidden] { display: none; }
+  .preview-placeholder { padding: 24px; color: var(--muted); text-align: center; }
+  .file-input { display: block; width: 100%; margin-top: 16px; color: var(--text); font: inherit; }
+  .file-input::file-selector-button {
+    min-height: 44px; margin-right: 12px; padding: 9px 18px;
+    border: 1px solid var(--gold); border-radius: 999px;
+    background: var(--gold); color: var(--bg); font: inherit; font-weight: 700; cursor: pointer;
+  }
+  .file-input::file-selector-button:hover { background: #f0d49b; }
+  .file-note { margin-top: 10px; color: var(--muted); font-size: 0.84rem; }
+  a:focus-visible, .file-input:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .status { min-height: 1.6em; margin-top: 12px; color: var(--muted); font-size: 0.92rem; }
+  .privacy-note { margin-top: 12px; color: var(--muted); font-size: 0.82rem; }
+  .result-heading { color: var(--muted); font-size: 0.92rem; }
+  .top-result {
+    min-height: 92px; display: flex; flex-direction: column; justify-content: center;
+    margin: 10px 0 22px; padding: 16px 18px;
+    border: 1px solid rgba(230,194,122,0.32); border-radius: 14px;
+    background: var(--gold-soft);
+  }
+  .top-class { color: var(--gold); font: 700 1.55rem 'Gowun Batang', serif; }
+  .top-confidence { color: var(--muted); font-size: 0.9rem; }
+  .prediction-list { display: grid; gap: 16px; }
+  .prediction { display: grid; gap: 7px; }
+  .prediction-heading { display: flex; justify-content: space-between; gap: 12px; font-size: 0.9rem; }
+  .prediction-name { overflow-wrap: anywhere; }
+  .prediction-value { color: var(--gold); font-variant-numeric: tabular-nums; }
+  .meter {
+    height: 9px; overflow: hidden; border-radius: 999px;
+    background: rgba(255,255,255,0.1);
+  }
+  .meter-fill {
+    width: 0; height: 100%; border-radius: inherit;
+    background: linear-gradient(90deg, #b99550, var(--gold));
+    transition: width 0.18s ease-out;
+  }
+  .disclaimer { margin-top: 24px; color: var(--muted); font-size: 0.82rem; line-height: 1.6; }
+  footer {
+    padding: 28px 16px; border-top: 1px solid rgba(255,255,255,0.06);
+    color: var(--muted); font-size: 0.88rem; text-align: center;
+  }
+  footer a { color: var(--gold); }
+  @media (max-width: 720px) {
+    .hero { padding: 56px 0 36px; }
+    .classifier { grid-template-columns: 1fr; }
+    .panel { padding: 20px; }
+    .preview-frame { min-height: 280px; }
+    .nav-links { gap: 12px; font-size: 0.82rem; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="./index.html">COSVIVA</a>
+    <div class="nav-links">
+      <a href="./guide.html">생활 가이드</a>
+      <a href="./privacy.html">개인정보 처리방침</a>
+      <a href="./index.html">홈</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="tag">TEACHABLE MACHINE · IMAGE MODEL</span>
+      <h1>AI로 <em>타오와 미셸</em>을<br>구별해 볼까요?</h1>
+      <p class="intro">카메라를 켜면 직접 학습한 이미지 모델이 화면을 분석해요. 결과는 재미와 참고를 위한 AI 추정입니다.</p>
+    </div>
+  </section>
+
+  <section class="wrap classifier" aria-label="이미지 모델 체험">
+    <div class="panel">
+      <h2 class="panel-title">판별할 이미지</h2>
+      <div class="preview-frame">
+        <p class="preview-placeholder" id="preview-placeholder">이미지 파일을 선택하면 여기에 미리보기가 표시됩니다.</p>
+        <img id="preview-image" alt="선택한 이미지 미리보기" hidden>
+      </div>
+      <label class="sr-only" for="image-input">판별할 이미지 파일</label>
+      <input class="file-input" id="image-input" type="file" accept="image/*">
+      <p class="file-note">JPG, PNG, WebP 등 이미지 파일을 선택하세요.</p>
+      <p class="status" id="status-message" role="status" aria-live="polite">이미지 파일을 선택하면 분석을 시작합니다.</p>
+      <p class="privacy-note">선택한 이미지는 이 브라우저에서 분석하며, 이 페이지에서 저장하거나 업로드하지 않습니다.</p>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title">모델의 판단</h2>
+      <p class="result-heading">가장 높은 예측 결과</p>
+      <div class="top-result">
+        <span class="top-class" id="top-class">아직 분석 전</span>
+        <span class="top-confidence" id="top-confidence">이미지를 선택하면 결과가 표시됩니다.</span>
+      </div>
+      <div class="prediction-list" id="label-container" aria-live="off"></div>
+      <p class="disclaimer">표시된 확률은 모델의 예측 점수이며 실제 인물이나 정체를 확정하지 않습니다. 조명, 각도, 배경에 따라 결과가 달라질 수 있어요.</p>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 COSVIVA · <a href="./index.html">홈</a> · <a href="./guide.html">생활 가이드</a> · <a href="./privacy.html">개인정보 처리방침</a></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+<script>
+  const modelUrl = 'https://teachablemachine.withgoogle.com/models/MpuE0N-dM/';
+  const fileInput = document.getElementById('image-input');
+  const previewImage = document.getElementById('preview-image');
+  const previewPlaceholder = document.getElementById('preview-placeholder');
+  const labelContainer = document.getElementById('label-container');
+  const statusMessage = document.getElementById('status-message');
+  const topClass = document.getElementById('top-class');
+  const topConfidence = document.getElementById('top-confidence');
+
+  let model = null;
+  let modelLoadPromise = null;
+  let selectedImageUrl = null;
+  let predictionRequest = 0;
+
+  async function getModel() {
+    if (model) return model;
+    if (!modelLoadPromise) {
+      modelLoadPromise = tmImage.load(modelUrl + 'model.json', modelUrl + 'metadata.json');
+    }
+    try {
+      model = await modelLoadPromise;
+      return model;
+    } catch (error) {
+      modelLoadPromise = null;
+      throw error;
+    }
+  }
+
+  function createPredictionRows(classCount) {
+    labelContainer.replaceChildren();
+    for (let index = 0; index < classCount; index++) {
+      const row = document.createElement('div');
+      row.className = 'prediction';
+
+      const heading = document.createElement('div');
+      heading.className = 'prediction-heading';
+      const name = document.createElement('span');
+      name.className = 'prediction-name';
+      const value = document.createElement('span');
+      value.className = 'prediction-value';
+      heading.append(name, value);
+
+      const meter = document.createElement('div');
+      meter.className = 'meter';
+      meter.setAttribute('role', 'progressbar');
+      meter.setAttribute('aria-valuemin', '0');
+      meter.setAttribute('aria-valuemax', '100');
+      const fill = document.createElement('div');
+      fill.className = 'meter-fill';
+      meter.appendChild(fill);
+
+      row.append(heading, meter);
+      labelContainer.appendChild(row);
+    }
+  }
+
+  function renderPredictions(predictions) {
+    if (!predictions.length) return;
+
+    const bestPrediction = predictions.reduce((best, prediction) =>
+      prediction.probability > best.probability ? prediction : best
+    );
+    topClass.textContent = bestPrediction.className;
+    topConfidence.textContent = '예측 점수 ' + (bestPrediction.probability * 100).toFixed(1) + '%';
+
+    predictions.forEach((prediction, index) => {
+      const row = labelContainer.children[index];
+      if (!row) return;
+      const probability = Math.max(0, Math.min(1, prediction.probability));
+      row.querySelector('.prediction-name').textContent = prediction.className;
+      row.querySelector('.prediction-value').textContent = (probability * 100).toFixed(1) + '%';
+      const meter = row.querySelector('.meter');
+      meter.setAttribute('aria-label', prediction.className);
+      meter.setAttribute('aria-valuenow', String(Math.round(probability * 100)));
+      row.querySelector('.meter-fill').style.width = (probability * 100) + '%';
+    });
+  }
+
+  async function handleImageSelection(event) {
+    const file = event.target.files && event.target.files[0];
+    event.target.value = '';
+    if (!file) return;
+
+    const requestId = ++predictionRequest;
+    if (!file.type.startsWith('image/')) {
+      statusMessage.textContent = '이미지 파일을 선택해 주세요.';
+      return;
+    }
+
+    if (selectedImageUrl) URL.revokeObjectURL(selectedImageUrl);
+    selectedImageUrl = URL.createObjectURL(file);
+    previewImage.hidden = true;
+    previewPlaceholder.hidden = false;
+    labelContainer.replaceChildren();
+    topClass.textContent = '분석 중...';
+    topConfidence.textContent = '';
+    statusMessage.textContent = '이미지를 불러오고 있어요...';
+
+    previewImage.onload = async function () {
+      if (requestId !== predictionRequest) return;
+      previewImage.hidden = false;
+      previewPlaceholder.hidden = true;
+
+      try {
+        statusMessage.textContent = 'AI 모델을 불러오는 중이에요...';
+        const imageModel = await getModel();
+        if (requestId !== predictionRequest) return;
+        const predictions = await imageModel.predict(previewImage);
+        if (requestId !== predictionRequest) return;
+
+        createPredictionRows(imageModel.getTotalClasses());
+        renderPredictions(predictions);
+        statusMessage.textContent = '이미지 분석이 끝났어요. 다른 파일을 선택해 다시 판단할 수 있습니다.';
+      } catch (error) {
+        console.error('Image classification failed:', error);
+        if (requestId === predictionRequest) {
+          statusMessage.textContent = 'AI 모델을 불러오거나 분석하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.';
+        }
+      }
+    };
+
+    previewImage.onerror = function () {
+      if (requestId !== predictionRequest) return;
+      previewImage.hidden = true;
+      previewPlaceholder.hidden = false;
+      statusMessage.textContent = '이미지를 열 수 없어요. JPG, PNG 또는 WebP 파일을 선택해 주세요.';
+      if (selectedImageUrl) URL.revokeObjectURL(selectedImageUrl);
+      selectedImageUrl = null;
+    };
+
+    previewImage.src = selectedImageUrl;
+  }
+
+  fileInput.addEventListener('change', handleImageSelection);
+</script>
+</body>
+</html>

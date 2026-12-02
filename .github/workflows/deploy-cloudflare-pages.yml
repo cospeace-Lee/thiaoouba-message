@@ -1,0 +1,40 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out production branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Prepare static site
+        run: |
+          set -eu
+          mkdir -p dist
+          for file in index.html tiavua.html guide.html privacy.html ads.txt robots.txt sitemap.xml; do
+            test -s "$file"
+            cp "$file" dist/
+          done
+          cp -R images dist/images
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ea938c428f1416574713323c2363b07d
+          command: pages deploy dist --project-name=thiaoouba-message --branch=main
