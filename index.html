@@ -106,7 +106,32 @@
   .topic p { color: var(--muted); font-size: 0.94rem; }
   .topic-link { display: inline-block; margin-top: 16px; color: var(--gold); font-weight: 700; }
   .topic-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .editorial-note { max-width: 760px; margin: 28px auto 0; color: var(--muted); font-size: 0.92rem; text-align: center; }
+  .topics-hint { margin: -28px auto 32px; color: var(--muted); font-size: 0.92rem; text-align: center; }
+
+  /* 주제 카드 → 유튜브 영상 연결 (카드 전체 클릭 = 대표 영상, 목록 링크 = 각 영상) */
+  .video-topic { position: relative; display: flex; flex-direction: column; }
+  .video-topic h3 a { color: inherit; }
+  .video-topic .topic-main::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .video-topic .topic-main:focus-visible { outline: none; }
+  .video-topic:focus-within { border-color: var(--gold); }
+  .topic-videos {
+    list-style: none; margin-top: auto; padding-top: 18px;
+    display: grid; gap: 8px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .video-topic > p { margin-bottom: 18px; }
+  .topic-videos a {
+    position: relative; z-index: 1;
+    display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: baseline;
+    color: var(--text); font-size: 0.86rem; line-height: 1.45;
+  }
+  .topic-videos a:hover .v-title, .topic-videos a:focus-visible .v-title { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+  .topic-videos a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+  .v-tag {
+    padding: 1px 7px; border-radius: 999px; white-space: nowrap;
+    background: var(--gold-soft); color: var(--gold); font-size: 0.74rem; font-weight: 700;
+  }
+  .v-tag.ext { background: rgba(255,255,255,0.08); color: var(--muted); }  .editorial-note { max-width: 760px; margin: 28px auto 0; color: var(--muted); font-size: 0.92rem; text-align: center; }
 
   /* 채널 소개 */
   .channel { background: var(--bg-soft); }
@@ -235,15 +260,83 @@
       <small>TOPICS</small>
       <h2>8가지 주제로 나눕니다</h2>
     </div>
+    <p class="topics-hint">주제를 누르면 관련 영상이 새 창에서 열립니다. 아래 목록에서 다른 영상도 골라 볼 수 있어요.</p>
     <div class="topics-grid">
-      <div class="topic"><div class="num">01</div><h3>인간의 본질</h3><p>나는 누구인가. 몸 너머의 나를 바라봅니다.</p></div>
-      <div class="topic"><div class="num">02</div><h3>삶의 목적</h3><p>우리는 왜 이 세상에 와서 살아가는가.</p></div>
-      <div class="topic"><div class="num">03</div><h3>고통의 의미</h3><p>아픔과 시련이 나를 어떻게 키우는가.</p></div>
-      <div class="topic"><div class="num">04</div><h3>내면의 답</h3><p>흔들릴 때, 내 안의 목소리를 듣는 법.</p></div>
-      <div class="topic"><div class="num">05</div><h3>사랑과 관계</h3><p>함께 살아가며 서로를 성장시키는 길.</p></div>
-      <div class="topic"><div class="num">06</div><h3>자유와 책임</h3><p>스스로 선택하고, 그 결과를 품는 용기.</p></div>
-      <div class="topic"><div class="num">07</div><h3>문명과 미래</h3><p>인류는 어디로 가고 있으며, 무엇을 배워야 하는가.</p></div>
-      <div class="topic"><div class="num">08</div><h3>실천</h3><p>깨달음을 오늘 하루의 삶으로 옮기는 방법.</p></div>
+      <article class="topic video-topic">
+        <div class="num">01</div>
+        <h3><a class="topic-main" href="https://www.youtube.com/watch?v=NrRKBvUbIkM" target="_blank" rel="noopener" aria-label="인간의 본질 — 대표 영상 보기 (새 창)">인간의 본질</a></h3>
+        <p>나는 누구인가. 몸 너머의 나를 바라봅니다.</p>
+        <ul class="topic-videos" aria-label="인간의 본질 관련 영상">
+          <li><a href="https://www.youtube.com/watch?v=NrRKBvUbIkM" target="_blank" rel="noopener"><span class="v-tag">핵심 1부</span><span class="v-title">육체는 영혼이 빚어내는 도구일 뿐이다</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=Sw-RQOHer9s" target="_blank" rel="noopener"><span class="v-tag ext">확장 Ch02</span><span class="v-title">생체 아우라의 비밀</span></a></li>
+        </ul>
+      </article>
+      <article class="topic video-topic">
+        <div class="num">02</div>
+        <h3><a class="topic-main" href="https://www.youtube.com/watch?v=aZQHdy82ENE" target="_blank" rel="noopener" aria-label="삶의 목적 — 대표 영상 보기 (새 창)">삶의 목적</a></h3>
+        <p>우리는 왜 이 세상에 와서 살아가는가.</p>
+        <ul class="topic-videos" aria-label="삶의 목적 관련 영상">
+          <li><a href="https://www.youtube.com/watch?v=aZQHdy82ENE" target="_blank" rel="noopener"><span class="v-tag">핵심 2부</span><span class="v-title">죽음의 문턱과 환생의 우주 법칙</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=izPhDMW7pF0" target="_blank" rel="noopener"><span class="v-tag ext">확장 Ch08</span><span class="v-title">죽음과 사후 과정의 비밀</span></a></li>
+        </ul>
+      </article>
+      <article class="topic video-topic">
+        <div class="num">03</div>
+        <h3><a class="topic-main" href="https://www.youtube.com/watch?v=sFve6k5CNh8" target="_blank" rel="noopener" aria-label="고통의 의미 — 대표 영상 보기 (새 창)">고통의 의미</a></h3>
+        <p>아픔과 시련이 나를 어떻게 키우는가.</p>
+        <ul class="topic-videos" aria-label="고통의 의미 관련 영상">
+          <li><a href="https://www.youtube.com/watch?v=sFve6k5CNh8" target="_blank" rel="noopener"><span class="v-tag">핵심 3부</span><span class="v-title">내면의 감정과 기억이 작동하는 진짜 원리</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=BWJYG3FdTws" target="_blank" rel="noopener"><span class="v-tag ext">확장 Ch01</span><span class="v-title">행성 등급과 지구의 위치</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=aZQHdy82ENE" target="_blank" rel="noopener"><span class="v-tag">핵심 2부</span><span class="v-title">죽음의 문턱과 환생의 우주 법칙</span></a></li>
+        </ul>
+      </article>
+      <article class="topic video-topic">
+        <div class="num">04</div>
+        <h3><a class="topic-main" href="https://www.youtube.com/watch?v=J173dLYxSvk" target="_blank" rel="noopener" aria-label="내면의 답 — 대표 영상 보기 (새 창)">내면의 답</a></h3>
+        <p>흔들릴 때, 내 안의 목소리를 듣는 법.</p>
+        <ul class="topic-videos" aria-label="내면의 답 관련 영상">
+          <li><a href="https://www.youtube.com/watch?v=J173dLYxSvk" target="_blank" rel="noopener"><span class="v-tag">핵심 5부</span><span class="v-title">가장 아름다운 사원은 네 안에 있다</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=MOta5n2b7yw" target="_blank" rel="noopener"><span class="v-tag ext">확장 Ch05</span><span class="v-title">꿈과 무의식의 세계</span></a></li>
+        </ul>
+      </article>
+      <article class="topic video-topic">
+        <div class="num">05</div>
+        <h3><a class="topic-main" href="https://www.youtube.com/watch?v=jUKDzQN7kF0" target="_blank" rel="noopener" aria-label="사랑과 관계 — 대표 영상 보기 (새 창)">사랑과 관계</a></h3>
+        <p>함께 살아가며 서로를 성장시키는 길.</p>
+        <ul class="topic-videos" aria-label="사랑과 관계 관련 영상">
+          <li><a href="https://www.youtube.com/watch?v=jUKDzQN7kF0" target="_blank" rel="noopener"><span class="v-tag">핵심 6부</span><span class="v-title">깨어 있는 자의 삶</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=Afntn67Rzcw" target="_blank" rel="noopener"><span class="v-tag ext">확장 Ch04</span><span class="v-title">숲·물·동물과 이어진 지구 자연의 정체</span></a></li>
+        </ul>
+      </article>
+      <article class="topic video-topic">
+        <div class="num">06</div>
+        <h3><a class="topic-main" href="https://www.youtube.com/watch?v=qWkqPWGNi5c" target="_blank" rel="noopener" aria-label="자유와 책임 — 대표 영상 보기 (새 창)">자유와 책임</a></h3>
+        <p>스스로 선택하고, 그 결과를 품는 용기.</p>
+        <ul class="topic-videos" aria-label="자유와 책임 관련 영상">
+          <li><a href="https://www.youtube.com/watch?v=qWkqPWGNi5c" target="_blank" rel="noopener"><span class="v-tag">핵심 4부</span><span class="v-title">군중 심리를 넘어 내면의 거인을 깨우는 법</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=2scDSQ0auck" target="_blank" rel="noopener"><span class="v-tag ext">확장 Ch07</span><span class="v-title">정보의 홍수 속에서 삶의 주권 지키기</span></a></li>
+        </ul>
+      </article>
+      <article class="topic video-topic">
+        <div class="num">07</div>
+        <h3><a class="topic-main" href="https://www.youtube.com/watch?v=QJjBJ43vGa8" target="_blank" rel="noopener" aria-label="문명과 미래 — 대표 영상 보기 (새 창)">문명과 미래</a></h3>
+        <p>인류는 어디로 가고 있으며, 무엇을 배워야 하는가.</p>
+        <ul class="topic-videos" aria-label="문명과 미래 관련 영상">
+          <li><a href="https://www.youtube.com/watch?v=QJjBJ43vGa8" target="_blank" rel="noopener"><span class="v-tag">핵심 7부</span><span class="v-title">지구가 레벨업하는 날</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=CWyKA0hEVDY" target="_blank" rel="noopener"><span class="v-tag ext">확장 Ch10</span><span class="v-title">미래사회와 고차원 문명</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=9FH98qR1k1k" target="_blank" rel="noopener"><span class="v-tag ext">확장 Ch03</span><span class="v-title">숨겨진 인류의 역사</span></a></li>
+        </ul>
+      </article>
+      <article class="topic video-topic">
+        <div class="num">08</div>
+        <h3><a class="topic-main" href="https://www.youtube.com/watch?v=zS7bhw1IdfM" target="_blank" rel="noopener" aria-label="실천 — 대표 영상 보기 (새 창)">실천</a></h3>
+        <p>깨달음을 오늘 하루의 삶으로 옮기는 방법.</p>
+        <ul class="topic-videos" aria-label="실천 관련 영상">
+          <li><a href="https://www.youtube.com/watch?v=zS7bhw1IdfM" target="_blank" rel="noopener"><span class="v-tag ext">확장 Ch09</span><span class="v-title">창조적 의지와 시각화의 비밀</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=Er1kyk8OK2Y" target="_blank" rel="noopener"><span class="v-tag ext">확장 Ch06</span><span class="v-title">소리·색채·진동의 비밀</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=jUKDzQN7kF0" target="_blank" rel="noopener"><span class="v-tag">핵심 6부</span><span class="v-title">깨어 있는 자의 삶: 14가지 영적 실천</span></a></li>
+        </ul>
+      </article>
     </div>
   </div>
 </section>
