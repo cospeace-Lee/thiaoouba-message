@@ -1,3 +1,8 @@
 .wrangler/
 node_modules/
 dist/
+
+scripts/client_secret.json
+scripts/.yt_token.json
+scripts/youtube_preview.csv
+scripts/youtube_update_log.csv

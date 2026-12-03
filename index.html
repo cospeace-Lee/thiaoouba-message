@@ -4,12 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-adsense-account" content="ca-pub-5156727646191008">
-<title>코스비바 | 티아우바 메시지 – 성장하는 의식으로 사는 법</title>
-<meta name="description" content="인간은 육체가 아니라 성장하는 의식입니다. 티아우바 메시지를 현대인의 삶에 맞는 지혜로 전하는 유튜브 채널 @cosviva.">
+<title>마음의 주권을 회복하는 홈피 | 불안·공허·관계 고민별 영상 – 코스비바 @cosviva</title>
+<meta name="description" content="이유 없이 불안할 때, 삶이 허무할 때, 인간관계에 지쳤을 때. 남에게 휘둘리지 않고 내 마음의 주인이 되는 법을 유튜브 영상 350여 편에서 고민별로 골라 모았습니다.">
 <link rel="canonical" href="https://thiaoouba-message.pages.dev/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="코스비바 | 티아우바 메시지">
-<meta property="og:description" content="티아우바 메시지를 바탕으로 삶을 돌아보고 일상에서 실천할 질문을 나눕니다.">
+<meta property="og:url" content="https://thiaoouba-message.pages.dev/">
+<meta property="og:title" content="마음의 주권을 회복하는 홈피">
+<meta property="og:description" content="불안하고 공허한 마음, 남에게 휘둘리지 않고 내가 주인이 되는 법을 함께 찾습니다.">
+<meta property="og:image" content="https://thiaoouba-message.pages.dev/images/hero.png">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5156727646191008" crossorigin="anonymous"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -180,31 +182,45 @@
   }
   #disqus_thread { min-height: 120px; }
 
+  .btn-gold { background: var(--gold); color: var(--bg); box-shadow: 0 8px 24px rgba(230,194,122,0.3); }
+  .hero .sub-link { display: block; margin-top: 26px; color: var(--muted); font-size: 0.92rem; }
+  .hero .sub-link:hover { color: var(--gold); }
+
+  /* 여기서부터 보세요 */
+  .start-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; }
+  .start-card { background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); transition: border-color .2s, transform .2s; display: flex; flex-direction: column; }
+  .start-card:hover, .start-card:focus-visible { border-color: var(--gold); transform: translateY(-4px); outline: none; }
+  .start-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: var(--bg-soft); }
+  .start-card .body { padding: 14px 16px 18px; }
+  .start-card .step { color: var(--gold); font-size: 0.8rem; font-weight: 700; }
+  .start-card h3 { font-size: 0.98rem; line-height: 1.5; margin: 4px 0 6px; }
+  .start-card p { color: var(--muted); font-size: 0.86rem; line-height: 1.6; }
+
+  /* 고민별 입구 */
+  .worries-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .worry .num { font-size: 1rem; }
+  .worry h3 { font-family: 'Gowun Batang', serif; font-size: 1.3rem; }
+
+  /* 7일 실천 */
+  .days { max-width: 820px; margin: 0 auto; display: grid; gap: 14px; counter-reset: day; }
+  .day { display: grid; grid-template-columns: 72px 1fr; gap: 18px; align-items: start; padding: 20px 22px; background: var(--card); border-radius: 14px; border: 1px solid rgba(255,255,255,0.05); }
+  .day .d { font-family: 'Gowun Batang', serif; color: var(--gold); font-size: 1.15rem; font-weight: 700; line-height: 1.4; }
+  .day .watch a { color: var(--text); font-weight: 700; }
+  .day .watch a:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+  .day .do { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+  .day .do b { color: var(--gold); font-weight: 500; }
+  .day .do a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* 공유 */
+  .share { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: center; max-width: 760px; margin: 48px auto 0; padding: 28px; background: var(--card); border-radius: 16px; border: 1px solid rgba(255,255,255,0.07); text-align: left; }
+  .share img { width: 132px; height: 132px; border-radius: 8px; background: #fff; padding: 6px; }
+  .share h3 { font-size: 1.1rem; margin-bottom: 6px; }
+  .share p { color: var(--muted); font-size: 0.92rem; margin: 0 0 14px; }
+  .share-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
+  .share-buttons button, .share-buttons a { padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.25); background: transparent; color: var(--text); font: inherit; font-size: 0.92rem; cursor: pointer; }
+  .share-buttons button:hover, .share-buttons a:hover { border-color: var(--gold); color: var(--gold); }
 
   section[id] { scroll-margin-top: 72px; }
-
-  /* 마음 길잡이 (The School of Life 방식: 지금의 마음에서 출발) */
-  .feel-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 32px; }
-  .feel-chip {
-    padding: 10px 18px; border-radius: 999px; cursor: pointer;
-    border: 1px solid rgba(255,255,255,0.18); background: transparent; color: var(--text);
-    font: inherit; font-size: 0.98rem; transition: background 0.15s, border-color 0.15s, color 0.15s;
-  }
-  .feel-chip:hover { border-color: var(--gold); }
-  .feel-chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--bg); font-weight: 700; }
-  .feel-chip:focus-visible, .today-more:focus-visible, .path-done input:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-  .feel-panel {
-    max-width: 860px; margin: 0 auto; padding: 28px;
-    display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: start;
-    background: var(--card); border: 1px solid rgba(255,255,255,0.07); border-radius: 18px;
-  }
-  .feel-panel .empathy { font-family: 'Gowun Batang', serif; font-size: 1.25rem; line-height: 1.6; margin-bottom: 12px; }
-  .feel-panel .why { color: var(--muted); font-size: 0.96rem; margin-bottom: 18px; }
-  .feel-step { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: baseline; font-size: 0.95rem; }
-  .feel-step + .feel-step { margin-top: 10px; }
-  .feel-step b { color: var(--gold); font-size: 0.8rem; white-space: nowrap; }
-  .feel-step a { color: var(--text); text-decoration: underline; text-decoration-color: rgba(230,194,122,0.5); text-underline-offset: 4px; }
-  .feel-step a:hover { color: var(--gold); }
 
   /* 유튜브 썸네일 (세바시 방식: 영상이 먼저 보이게) */
   .thumb { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--bg-soft); }
@@ -260,7 +276,6 @@
     .contact-fields { grid-template-columns: 1fr; gap: 16px; }
     .contact-field-wide { grid-column: auto; }
     .comments-panel { padding: 18px 14px; }
-    .feel-panel { grid-template-columns: 1fr; padding: 20px 16px; gap: 18px; }
     .today-card { padding: 32px 18px; }
     .path-list { grid-template-columns: 1fr; }
   }
@@ -272,11 +287,11 @@
   <div class="wrap nav">
     <a href="#" class="logo">COSVIVA</a>
     <ul>
-      <li><a href="#feel">마음 길잡이</a></li>
-      <li><a href="#today">오늘의 문장</a></li>
       <li><a href="#start">처음 오셨나요</a></li>
-      <li><a href="#topics">주제</a></li>
-      <li><a href="#guides">생활 가이드</a></li>
+      <li><a href="#worries">고민별 영상</a></li>
+      <li><a href="#seven-days">7일 실천</a></li>
+      <li><a href="#today">오늘의 문장</a></li>
+      <li><a href="#topics">깊이 보기</a></li>
       <li><a href="#contact">문의</a></li>
     </ul>
   </div>
@@ -285,71 +300,145 @@
 <!-- 첫 화면 -->
 <section class="hero">
   <div class="wrap">
-    <span class="tag">티아우바 메시지 · 유튜브 @cosviva</span>
-    <h1>당신은 몸이 아니라<br><em>성장하는 의식</em>입니다</h1>
-    <p>공허하고 불안한 날, 관계가 버거운 날.<br>삶의 모든 경험이 깨달음으로 가는 길이라는 것을<br>쉬운 말로 함께 나눕니다.</p>
-    <a class="btn btn-yt" href="https://www.youtube.com/@cosviva" target="_blank" rel="noopener">
-      <svg class="yt-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-      유튜브에서 보기
-    </a>
-    <a class="btn btn-line" href="#feel">지금 내 마음에서 시작하기</a>
+    <span class="tag">마음의 주권을 회복하는 홈피 · 유튜브 @cosviva</span>
+    <h1>남에게 휘둘리지 않고<br><em>내 마음의 주인</em>이 되는 법</h1>
+    <p>불안하고 공허한 마음, 남에게 휘둘리지 않고<br>내가 주인이 되는 법을 함께 찾습니다.</p>
+    <a class="btn btn-gold" href="#start">여기서부터 보세요</a>
+    <a class="btn btn-line" href="#worries">고민별로 찾기</a>
+    <a class="sub-link" href="https://www.youtube.com/@cosviva" target="_blank" rel="noopener">유튜브 채널에서 영상 350여 편 전체 보기 →</a>
   </div>
 </section>
 
-<!-- 핵심 메시지 -->
-<section class="core" id="core">
+<!-- 처음 오신 분께 -->
+<section id="start">
   <div class="wrap">
     <div class="section-title">
-      <small>CORE MESSAGE</small>
-      <h2>티아우바 메시지가 전하는 것</h2>
+      <small>START HERE</small>
+      <h2>처음 오셨다면, 이 다섯 편부터</h2>
     </div>
-    <blockquote>
-      인간은 육체가 아니라 <span>성장하는 의식</span>이며,<br>
-      삶의 모든 경험은 <span>깨달음으로 가는 과정</span>이다.
-    </blockquote>
-    <div class="core-points">
-      <div class="core-point">
-        <h3>종교가 아닙니다</h3>
-        <p>믿으라고 강요하지 않습니다. 스스로 생각해 보고, 삶에 비추어 보는 현실적인 지혜입니다.</p>
-      </div>
-      <div class="core-point">
-        <h3>오늘의 고민을 위한 이야기</h3>
-        <p>공허함, 불안, 관계의 어려움, 성장의 정체. 현대인이 실제로 겪는 문제를 다룹니다.</p>
-      </div>
-      <div class="core-point">
-        <h3>답은 내 안에 있습니다</h3>
-        <p>바깥에서 정답을 찾기보다, 내면의 목소리에 귀 기울이는 법을 함께 연습합니다.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 마음 길잡이: 지금의 마음 → 영상 → 작은 실천 -->
-<section id="feel">
-  <div class="wrap">
-    <div class="section-title">
-      <small>WHERE ARE YOU NOW</small>
-      <h2>지금, 어떤 마음이신가요?</h2>
-    </div>
-    <div class="feel-chips" role="group" aria-label="지금의 마음 고르기">
-      <button class="feel-chip" type="button" data-feel="empty" aria-pressed="true">공허해요</button>
-      <button class="feel-chip" type="button" data-feel="anxious" aria-pressed="false">불안해요</button>
-      <button class="feel-chip" type="button" data-feel="relation" aria-pressed="false">관계가 버거워요</button>
-      <button class="feel-chip" type="button" data-feel="pain" aria-pressed="false">아픔이 있어요</button>
-      <button class="feel-chip" type="button" data-feel="swept" aria-pressed="false">휩쓸리는 것 같아요</button>
-      <button class="feel-chip" type="button" data-feel="stuck" aria-pressed="false">제자리걸음 같아요</button>
-    </div>
-    <div class="feel-panel" id="feel-panel" aria-live="polite">
-      <a class="thumb" id="feel-thumb" href="https://www.youtube.com/watch?v=NrRKBvUbIkM" target="_blank" rel="noopener" aria-label="추천 영상 보기 (새 창)">
-        <img id="feel-img" src="https://i.ytimg.com/vi/NrRKBvUbIkM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+    <p class="topics-hint">짧은 영상부터 순서대로 놓았습니다. 누르면 유튜브가 새 창에서 열립니다.</p>
+    <div class="start-grid">
+      <a class="start-card" href="https://www.youtube.com/watch?v=wGIeiK01ZOM" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/wGIeiK01ZOM/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+        <div class="body"><div class="step">첫째</div><h3>나는 생각이 아니야</h3><p>머릿속 생각과 '진짜 나'를 떼어 보는 첫걸음.</p></div>
       </a>
-      <div>
-        <p class="empathy" id="feel-empathy">채워도 채워도 비어 있는 느낌, 이상한 게 아닙니다.</p>
-        <p class="why" id="feel-why">바깥을 더 채워서가 아니라, ‘나는 누구인가’를 다시 묻는 데서 공허함은 풀리기 시작합니다.</p>
-        <div class="feel-step"><b>① 보기</b><a id="feel-video" href="https://www.youtube.com/watch?v=NrRKBvUbIkM" target="_blank" rel="noopener">육체는 영혼이 빚어내는 도구일 뿐이다 (핵심 1부)</a></div>
-        <div class="feel-step"><b>② 해보기</b><a id="feel-guide" href="./guide.html#small-practice">오늘 할 수 있는 한 가지 정하기</a></div>
-      </div>
+      <a class="start-card" href="https://www.youtube.com/watch?v=1D3qA7mpf9s" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/1D3qA7mpf9s/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+        <div class="body"><div class="step">둘째</div><h3>명상의 진짜 목적은 마음을 비우는 것이 아니다</h3><p>흔들리는 마음을 다루는 가장 쉬운 연습.</p></div>
+      </a>
+      <a class="start-card" href="https://www.youtube.com/watch?v=7HGkrn7lvQY" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/7HGkrn7lvQY/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+        <div class="body"><div class="step">셋째</div><h3>당신이 전생을 잊어야만 했던 이유</h3><p>지금 이 삶의 고통에도 뜻이 있다면.</p></div>
+      </a>
+      <a class="start-card" href="https://www.youtube.com/watch?v=sFve6k5CNh8" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/sFve6k5CNh8/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+        <div class="body"><div class="step">넷째</div><h3>왜 머리로는 아는데 마음은 내 맘대로 안 될까?</h3><p>감정과 기억이 움직이는 원리를 차근차근.</p></div>
+      </a>
+      <a class="start-card" href="https://www.youtube.com/watch?v=2scDSQ0auck" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/2scDSQ0auck/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
+        <div class="body"><div class="step">다섯째</div><h3>정보의 홍수 속에서 내 삶의 주권을 지키는 법</h3><p>남의 말에 휘둘리지 않는 분별력 기르기.</p></div>
+      </a>
     </div>
+  </div>
+</section>
+
+<!-- 고민별 입구 -->
+<section class="core" id="worries">
+  <div class="wrap">
+    <div class="section-title">
+      <small>BY WORRY</small>
+      <h2>지금 어떤 마음이신가요?</h2>
+    </div>
+    <p class="topics-hint">내 고민과 가까운 곳을 눌러 보세요. <b>짧게</b>는 5분 안팎, <b>깊게</b>는 20분 이상 영상입니다.</p>
+    <div class="topics-grid worries-grid">
+      <article class="topic video-topic worry" id="worry-anxiety">
+        <div class="num">01</div>
+        <h3><a class="topic-main" href="https://www.youtube.com/watch?v=sFve6k5CNh8" target="_blank" rel="noopener" aria-label="불안할 때 — 대표 영상 보기 (새 창)">불안할 때</a></h3>
+        <p>이유 없이 가슴이 답답하고, 걱정이 멈추지 않을 때.</p>
+        <ul class="topic-videos" aria-label="불안할 때 볼 영상">
+          <li><a href="https://www.youtube.com/watch?v=sFve6k5CNh8" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">머리로는 아는데 마음은 왜 내 맘대로 안 될까</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=1D3qA7mpf9s" target="_blank" rel="noopener"><span class="v-tag ext">짧게</span><span class="v-title">명상의 진짜 목적은 마음을 비우는 것이 아니다</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=MOta5n2b7yw" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">꿈과 무의식: 밤마다 펼쳐지는 영혼의 충전소</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=KaYQMc9M2as" target="_blank" rel="noopener"><span class="v-tag ext">음악</span><span class="v-title">불안을 풀어 주는 432Hz 플루트 명상</span></a></li>
+        </ul>
+      </article>
+      <article class="topic video-topic worry" id="worry-empty">
+        <div class="num">02</div>
+        <h3><a class="topic-main" href="https://www.youtube.com/watch?v=wGIeiK01ZOM" target="_blank" rel="noopener" aria-label="삶이 공허할 때 — 대표 영상 보기 (새 창)">삶이 공허할 때</a></h3>
+        <p>열심히 사는데도 허무하고, 내가 누구인지 모르겠을 때.</p>
+        <ul class="topic-videos" aria-label="삶이 공허할 때 볼 영상">
+          <li><a href="https://www.youtube.com/watch?v=wGIeiK01ZOM" target="_blank" rel="noopener"><span class="v-tag ext">짧게</span><span class="v-title">나는 생각이 아니야 — 잊고 있던 진짜 나</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=J173dLYxSvk" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">가장 아름다운 사원은 네 안에 있다</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=izPhDMW7pF0" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">사라지지 않는 영혼과 삶의 진짜 목적</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=NrRKBvUbIkM" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">몸 너머의 나: 인간 존재의 설계도</span></a></li>
+        </ul>
+      </article>
+      <article class="topic video-topic worry" id="worry-relationship">
+        <div class="num">03</div>
+        <h3><a class="topic-main" href="https://www.youtube.com/watch?v=jUKDzQN7kF0" target="_blank" rel="noopener" aria-label="관계가 힘들 때 — 대표 영상 보기 (새 창)">관계가 힘들 때</a></h3>
+        <p>가까운 사람에게 상처받고, 사랑이 집착처럼 느껴질 때.</p>
+        <ul class="topic-videos" aria-label="관계가 힘들 때 볼 영상">
+          <li><a href="https://www.youtube.com/watch?v=jUKDzQN7kF0" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">두려움과 통제를 넘어: 용서와 사랑의 실천</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=UIBIE0660IY" target="_blank" rel="noopener"><span class="v-tag ext">짧게</span><span class="v-title">왜 인간은 같은 감정으로 연결될까?</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=sfUhS9ljPkQ" target="_blank" rel="noopener"><span class="v-tag ext">짧게</span><span class="v-title">천생연분을 만나기 위한 조건</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=4KhAbMTSeXo" target="_blank" rel="noopener"><span class="v-tag ext">짧게</span><span class="v-title">보편적 사랑의 본질</span></a></li>
+        </ul>
+      </article>
+      <article class="topic video-topic worry" id="worry-swayed">
+        <div class="num">04</div>
+        <h3><a class="topic-main" href="https://www.youtube.com/watch?v=qWkqPWGNi5c" target="_blank" rel="noopener" aria-label="남에게 휘둘릴 때 — 대표 영상 보기 (새 창)">남에게 휘둘릴 때</a></h3>
+        <p>남의 말과 분위기에 끌려다니고, 내 생각을 잃어버린 것 같을 때.</p>
+        <ul class="topic-videos" aria-label="남에게 휘둘릴 때 볼 영상">
+          <li><a href="https://www.youtube.com/watch?v=qWkqPWGNi5c" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">군중 심리를 넘어 내면의 거인을 깨우는 법</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=2scDSQ0auck" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">정보의 홍수 속에서 삶의 주권 지키기</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=RDP33tnttXQ" target="_blank" rel="noopener"><span class="v-tag ext">짧게</span><span class="v-title">왜 군중 속에서는 개인의 의식이 약해질까?</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=nxzltQWAB1w" target="_blank" rel="noopener"><span class="v-tag ext">짧게</span><span class="v-title">왜 우리는 손절을 못할까? 흔들리는 마음의 구조</span></a></li>
+        </ul>
+      </article>
+      <article class="topic video-topic worry" id="worry-suffering">
+        <div class="num">05</div>
+        <h3><a class="topic-main" href="https://www.youtube.com/watch?v=aZQHdy82ENE" target="_blank" rel="noopener" aria-label="고통의 이유가 궁금할 때 — 대표 영상 보기 (새 창)">고통의 이유가 궁금할 때</a></h3>
+        <p>왜 하필 나에게 이런 일이 일어나는지 묻고 싶을 때.</p>
+        <ul class="topic-videos" aria-label="고통의 이유가 궁금할 때 볼 영상">
+          <li><a href="https://www.youtube.com/watch?v=aZQHdy82ENE" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">죽음의 문턱과 영혼의 여정</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=7HGkrn7lvQY" target="_blank" rel="noopener"><span class="v-tag ext">짧게</span><span class="v-title">당신이 전생을 잊어야만 했던 이유</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=BWJYG3FdTws" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">지구는 어떤 학교인가: 행성 등급 이야기</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=omtJME52m94" target="_blank" rel="noopener"><span class="v-tag ext">짧게</span><span class="v-title">자유의지, 스스로 자라도록 허락된 힘</span></a></li>
+        </ul>
+      </article>
+      <article class="topic video-topic worry" id="worry-rest">
+        <div class="num">06</div>
+        <h3><a class="topic-main" href="https://www.youtube.com/watch?v=iV2QA8e3xU4" target="_blank" rel="noopener" aria-label="지친 마음을 쉬고 싶을 때 — 대표 영상 보기 (새 창)">지친 마음을 쉬고 싶을 때</a></h3>
+        <p>말보다 조용한 소리가 필요한 밤에.</p>
+        <ul class="topic-videos" aria-label="지친 마음을 쉬고 싶을 때 들을 음악">
+          <li><a href="https://www.youtube.com/watch?v=iV2QA8e3xU4" target="_blank" rel="noopener"><span class="v-tag ext">음악</span><span class="v-title">지친 영혼을 안아 줄 2분의 선율</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=UyTcxYmCEVE" target="_blank" rel="noopener"><span class="v-tag ext">음악</span><span class="v-title">조선의 묵향: 528Hz 명상음악</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=KaYQMc9M2as" target="_blank" rel="noopener"><span class="v-tag ext">음악</span><span class="v-title">432Hz 인디언 플루트: 깊은 잠</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=Er1kyk8OK2Y" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">소리·색채·진동으로 마음을 밝히는 법</span></a></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 7일 실천 -->
+<section id="seven-days">
+  <div class="wrap">
+    <div class="section-title">
+      <small>7 DAYS</small>
+      <h2>7일 마음 주권 회복 실천</h2>
+    </div>
+    <p class="topics-hint">하루에 영상 하나, 실천 하나. 하루 15분이면 충분합니다.</p>
+    <div class="days">
+      <div class="day"><div class="d">1일</div><div><div class="watch"><a href="https://www.youtube.com/watch?v=wGIeiK01ZOM" target="_blank" rel="noopener">나는 생각이 아니야</a></div><div class="do"><b>실천</b> 하루 세 번, 떠오른 생각에 "아, 이건 생각이구나" 하고 이름 붙여 보기.</div></div></div>
+      <div class="day"><div class="d">2일</div><div><div class="watch"><a href="https://www.youtube.com/watch?v=1D3qA7mpf9s" target="_blank" rel="noopener">명상의 진짜 목적은 마음을 비우는 것이 아니다</a></div><div class="do"><b>실천</b> 자기 전 5분, 숨을 열까지 세고 다시 하나부터 세기.</div></div></div>
+      <div class="day"><div class="d">3일</div><div><div class="watch"><a href="https://www.youtube.com/watch?v=sFve6k5CNh8" target="_blank" rel="noopener">왜 머리로는 아는데 마음은 내 맘대로 안 될까?</a></div><div class="do"><b>실천</b> 마음이 상한 일 하나를 <a href="./guide.html#separate-fact-and-interpretation">사실과 해석으로 나눠 적기</a>.</div></div></div>
+      <div class="day"><div class="d">4일</div><div><div class="watch"><a href="https://www.youtube.com/watch?v=qWkqPWGNi5c" target="_blank" rel="noopener">군중 심리를 넘어 내면의 거인을 깨우는 법</a></div><div class="do"><b>실천</b> 오늘 들은 말 하나를 두고 "이건 내 생각인가, 남의 생각인가" 물어보기.</div></div></div>
+      <div class="day"><div class="d">5일</div><div><div class="watch"><a href="https://www.youtube.com/watch?v=2scDSQ0auck" target="_blank" rel="noopener">정보의 홍수 속에서 내 삶의 주권을 지키는 법</a></div><div class="do"><b>실천</b> 잠들기 한 시간 전에는 휴대폰을 멀리 두기.</div></div></div>
+      <div class="day"><div class="d">6일</div><div><div class="watch"><a href="https://www.youtube.com/watch?v=jUKDzQN7kF0" target="_blank" rel="noopener">깨어 있는 자의 삶: 두려움과 통제를 넘어</a></div><div class="do"><b>실천</b> 마음 쓰이는 사람에게 <a href="./guide.html#kind-boundaries">공감과 경계를 함께 담은 한마디</a> 건네기.</div></div></div>
+      <div class="day"><div class="d">7일</div><div><div class="watch"><a href="https://www.youtube.com/watch?v=zS7bhw1IdfM" target="_blank" rel="noopener">창조적 의지와 시각화의 비밀</a></div><div class="do"><b>실천</b> 내일부터 이어 갈 <a href="./guide.html#small-practice">작은 실천 한 가지</a>를 정하고 적어 두기.</div></div></div>
+    </div>
+    <p class="editorial-note">7일을 마치셨다면, 지금 힘들어하는 한 분께 이 홈피를 전해 주세요. 아래 '이 홈피 전하기'에서 링크와 QR코드를 받을 수 있습니다.</p>
   </div>
 </section>
 
@@ -373,12 +462,12 @@
   </div>
 </section>
 
-<!-- 처음 오셨나요: 핵심 7편 순서 -->
-<section id="start">
+<!-- 핵심 메시지 7부작 순서 -->
+<section id="series">
   <div class="wrap">
     <div class="section-title">
-      <small>START HERE</small>
-      <h2>처음 오셨나요? 이 순서로 보세요</h2>
+      <small>THE SERIES</small>
+      <h2>더 깊이: 핵심 메시지 7부작, 순서대로</h2>
     </div>
     <div class="path-progress">
       <span id="path-count">핵심 메시지 7편 중 0편 봤어요</span>
@@ -435,18 +524,18 @@
         <label class="path-done"><input type="checkbox"> 봤어요</label>
       </li>
     </ol>
-    <p class="editorial-note">‘봤어요’ 표시는 이 기기의 브라우저에만 저장됩니다. 7편을 다 보셨다면 아래 8가지 주제에서 더 깊이 들어가 보세요.</p>
+    <p class="editorial-note">‘봤어요’ 표시는 이 기기의 브라우저에만 저장됩니다. 7편을 다 보셨다면 아래 8가지 주제에서 확장 메시지까지 이어 보세요.</p>
   </div>
 </section>
 
-<!-- 주제 -->
-<section id="topics">
+<!-- 깊이 보기 (주제별) -->
+<section class="core" id="topics">
   <div class="wrap">
     <div class="section-title">
-      <small>TOPICS</small>
-      <h2>8가지 주제로 나눕니다</h2>
+      <small>GO DEEPER</small>
+      <h2>주제별로 깊이 보기</h2>
     </div>
-    <p class="topics-hint">주제를 누르면 관련 영상이 새 창에서 열립니다. 아래 목록에서 다른 영상도 골라 볼 수 있어요.</p>
+    <p class="topics-hint">핵심 메시지 7부작과 확장 메시지 10장을 8가지 주제로 묶었습니다. 주제를 누르면 대표 영상이 새 창에서 열립니다.</p>
     <div class="topics-grid">
       <article class="topic video-topic">
         <div class="num">01</div>
@@ -527,6 +616,34 @@
   </div>
 </section>
 
+<!-- 바탕 메시지 -->
+<section class="core" id="core" style="background: var(--bg);">
+  <div class="wrap">
+    <div class="section-title">
+      <small>WHERE IT COMES FROM</small>
+      <h2>이 영상들의 바탕, 티아우바 메시지</h2>
+    </div>
+    <blockquote>
+      인간은 육체가 아니라 <span>성장하는 의식</span>이며,<br>
+      삶의 모든 경험은 <span>깨달음으로 가는 과정</span>이다.
+    </blockquote>
+    <div class="core-points">
+      <div class="core-point">
+        <h3>종교가 아닙니다</h3>
+        <p>믿으라고 강요하지 않습니다. 스스로 생각해 보고, 삶에 비추어 보는 현실적인 지혜입니다.</p>
+      </div>
+      <div class="core-point">
+        <h3>오늘의 고민을 위한 이야기</h3>
+        <p>공허함, 불안, 관계의 어려움, 성장의 정체. 현대인이 실제로 겪는 문제를 다룹니다.</p>
+      </div>
+      <div class="core-point">
+        <h3>답은 내 안에 있습니다</h3>
+        <p>바깥에서 정답을 찾기보다, 내면의 목소리에 귀 기울이는 법을 함께 연습합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 생활 적용 가이드 -->
 <section class="core" id="guides">
   <div class="wrap">
@@ -566,9 +683,9 @@
       <h2>코스비바 채널을 소개합니다</h2>
     </div>
     <div class="stats">
-      <div class="stat"><b>꾸준히</b><span>티아우바 메시지 영상</span></div>
+      <div class="stat"><b>350+</b><span>유튜브 영상</span></div>
       <div class="stat"><b>무료</b><span>누구나 언제든 시청</span></div>
-      <div class="stat"><b>8가지</b><span>삶을 비추는 주제</span></div>
+      <div class="stat"><b>6가지</b><span>고민별 입구</span></div>
     </div>
     <div class="channel-text">
       <p>이 채널의 목적은 단 하나, <strong>티아우바 메시지를 더 많은 분들께 전하는 것</strong>입니다.<br>모든 영상은 무료로 나누고 있습니다. 필요한 분께 편하게 전해 주세요.</p>
@@ -586,6 +703,19 @@
       <svg class="yt-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
       @cosviva 구독하기
     </a>
+
+    <div class="share" id="share">
+      <img src="./images/qr.png" alt="홈피 주소 QR코드" width="132" height="132">
+      <div>
+        <h3>이 홈피 전하기</h3>
+        <p>힘들어하는 분께 링크를 보내거나, QR코드를 카드에 넣어 건네 보세요.</p>
+        <div class="share-buttons">
+          <button type="button" id="share-btn">공유하기</button>
+          <button type="button" id="copy-btn">링크 복사</button>
+          <a href="./images/qr.png" download="마음의주권_홈피_QR.png">QR코드 받기</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -641,59 +771,17 @@
 
 <footer>
   <div class="wrap">
-    © 2026 COSVIVA · 티아우바 메시지를 나누는 유튜브 채널 ·
+    © 2026 COSVIVA · 마음의 주권을 회복하는 홈피 ·
     <a href="https://www.youtube.com/@cosviva" target="_blank" rel="noopener" style="color: var(--gold);">youtube.com/@cosviva</a>
     <p><a href="./guide.html">생활 가이드</a> · <a href="./privacy.html">개인정보 처리방침</a></p>
   </div>
 </footer>
 
 <script>
-
-  // ---------- 마음 길잡이 ----------
-  (function () {
-    const YT = 'https://www.youtube.com/watch?v=';
-    const feels = {
-      empty:    { id: 'NrRKBvUbIkM', video: '육체는 영혼이 빚어내는 도구일 뿐이다 (핵심 1부)',
-                  empathy: '채워도 채워도 비어 있는 느낌, 이상한 게 아닙니다.',
-                  why: '바깥을 더 채워서가 아니라, ‘나는 누구인가’를 다시 묻는 데서 공허함은 풀리기 시작합니다.',
-                  guide: 'small-practice', guideTitle: '오늘 할 수 있는 한 가지 정하기' },
-      anxious:  { id: 'sFve6k5CNh8', video: '내면의 감정과 기억이 작동하는 진짜 원리 (핵심 3부)',
-                  empathy: '불안은 나를 괴롭히려는 게 아니라, 무언가를 알려 주려는 신호입니다.',
-                  why: '감정과 기억이 어떻게 움직이는지 알면, 불안에 끌려가지 않고 한 걸음 떨어져 바라볼 수 있습니다.',
-                  guide: 'separate-fact-and-interpretation', guideTitle: '사실과 해석을 나눠 적기' },
-      relation: { id: 'jUKDzQN7kF0', video: '깨어 있는 자의 삶 (핵심 6부)',
-                  empathy: '가까운 사람일수록 더 아픈 법입니다.',
-                  why: '사랑은 통제가 아니라 서로를 자라게 하는 것. 공감하면서도 내 경계를 지키는 법을 함께 봅니다.',
-                  guide: 'kind-boundaries', guideTitle: '공감과 경계를 함께 세우기' },
-      pain:     { id: 'aZQHdy82ENE', video: '죽음의 문턱과 환생의 우주 법칙 (핵심 2부)',
-                  empathy: '잃어버린 자리는 오래 아픕니다. 서두르지 않아도 괜찮습니다.',
-                  why: '시련과 상실이 의식을 어떻게 자라게 하는지, 잃음이 어떻게 새로운 공간이 되는지 이야기합니다.',
-                  guide: 'separate-fact-and-interpretation', guideTitle: '사실과 해석을 나눠 적기' },
-      swept:    { id: 'qWkqPWGNi5c', video: '군중 심리를 넘어 내면의 거인을 깨우는 법 (핵심 4부)',
-                  empathy: '뉴스와 남의 말에 하루가 흔들린다면, 잠시 멈춰도 됩니다.',
-                  why: '많은 사람이 믿는다고 다 맞는 것은 아닙니다. 스스로 생각하고 선택하는 힘을 되찾는 이야기입니다.',
-                  guide: 'small-practice', guideTitle: '오늘 할 수 있는 한 가지 정하기' },
-      stuck:    { id: 'J173dLYxSvk', video: '가장 아름다운 사원은 네 안에 있다 (핵심 5부)',
-                  empathy: '멈춘 것처럼 보이는 시간에도 의식은 자라고 있습니다.',
-                  why: '바깥에서 정답을 찾기를 멈추고, 내 안의 목소리에 귀 기울이는 데서 다음 걸음이 보입니다.',
-                  guide: 'small-practice', guideTitle: '오늘 할 수 있는 한 가지 정하기' }
-    };
-    const $ = (id) => document.getElementById(id);
-    const chips = document.querySelectorAll('.feel-chip');
-    function show(key) {
-      const f = feels[key]; if (!f) return;
-      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.feel === key)));
-      $('feel-thumb').href = YT + f.id;
-      $('feel-img').src = 'https://i.ytimg.com/vi/' + f.id + '/hqdefault.jpg';
-      $('feel-empathy').textContent = f.empathy;
-      $('feel-why').textContent = f.why;
-      $('feel-video').href = YT + f.id;
-      $('feel-video').textContent = f.video;
-      $('feel-guide').href = './guide.html#' + f.guide;
-      $('feel-guide').textContent = f.guideTitle;
-    }
-    chips.forEach((c) => c.addEventListener('click', () => show(c.dataset.feel)));
-  })();
+  window.disqus_config = function () {
+    this.page.url = 'https://thiaoouba-message.pages.dev/';
+    this.page.identifier = 'cosviva-homepage';
+  };
 
   // ---------- 오늘의 한 문장 (날짜마다 바뀜) ----------
   (function () {
@@ -758,10 +846,25 @@
     update();
   })();
 
-  window.disqus_config = function () {
-    this.page.url = 'https://thiaoouba-message.pages.dev/';
-    this.page.identifier = 'cosviva-homepage';
-  };
+  (function () {
+    const url = 'https://thiaoouba-message.pages.dev/';
+    const copyBtn = document.getElementById('copy-btn');
+    const shareBtn = document.getElementById('share-btn');
+    function copyLink() {
+      navigator.clipboard.writeText(url).then(function () {
+        copyBtn.textContent = '복사했어요';
+        setTimeout(function () { copyBtn.textContent = '링크 복사'; }, 2000);
+      }, function () { window.prompt('아래 주소를 복사해 주세요', url); });
+    }
+    copyBtn.addEventListener('click', copyLink);
+    shareBtn.addEventListener('click', function () {
+      if (navigator.share) {
+        navigator.share({ title: '마음의 주권을 회복하는 홈피', text: '불안하고 공허한 마음, 내가 주인이 되는 법을 함께 찾는 곳', url: url }).catch(function () {});
+      } else {
+        copyLink();
+      }
+    });
+  })();
 
   (function () {
     const script = document.createElement('script');
