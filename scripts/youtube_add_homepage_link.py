@@ -97,6 +97,10 @@ def all_videos(yt):
 
 
 def main():
+    # 예약 작업 등으로 실행될 때 제목 속 이모지 때문에 멈추지 않도록
+    for stream in (sys.stdout, sys.stderr):
+        if stream and hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true", help="실제로 설명란을 고칩니다")
     ap.add_argument("--limit", type=int, default=0, help="이번에 고칠 최대 편수")

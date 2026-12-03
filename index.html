@@ -219,6 +219,9 @@
   .share-buttons { display: flex; flex-wrap: wrap; gap: 10px; }
   .share-buttons button, .share-buttons a { padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.25); background: transparent; color: var(--text); font: inherit; font-size: 0.92rem; cursor: pointer; }
   .share-buttons button:hover, .share-buttons a:hover { border-color: var(--gold); color: var(--gold); }
+  .share-buttons button.kakao { background: #fee500; border-color: #fee500; color: #191919; font-weight: 700; }
+  .share-buttons button.kakao:hover { background: #ffeb3b; color: #191919; }
+  .share .share-msg { margin: 10px 0 0; min-height: 1.4em; color: var(--gold); font-size: 0.88rem; }
 
   section[id] { scroll-margin-top: 72px; }
 
@@ -710,10 +713,12 @@
         <h3>이 홈피 전하기</h3>
         <p>힘들어하는 분께 링크를 보내거나, QR코드를 카드에 넣어 건네 보세요.</p>
         <div class="share-buttons">
-          <button type="button" id="share-btn">공유하기</button>
+          <button type="button" id="kakao-btn" class="kakao">카카오톡 공유</button>
+          <button type="button" id="share-btn">다른 앱으로 공유</button>
           <button type="button" id="copy-btn">링크 복사</button>
           <a href="./images/qr.png" download="마음의주권_홈피_QR.png">QR코드 받기</a>
         </div>
+        <p class="share-msg" id="share-msg" role="status"></p>
       </div>
     </div>
   </div>
@@ -848,20 +853,74 @@
 
   (function () {
     const url = 'https://thiaoouba-message.pages.dev/';
+    const title = '마음의 주권을 회복하는 홈피';
+    const desc = '불안하고 공허한 마음, 남에게 휘둘리지 않고 내가 주인이 되는 법을 함께 찾습니다.';
+    // 카카오 개발자 사이트(developers.kakao.com)에서 받은 'JavaScript 키'를 넣으면
+    // PC에서도 카카오톡 친구·채팅방을 골라 바로 보낼 수 있습니다.
+    const KAKAO_JS_KEY = '';
     const copyBtn = document.getElementById('copy-btn');
     const shareBtn = document.getElementById('share-btn');
-    function copyLink() {
+    const kakaoBtn = document.getElementById('kakao-btn');
+    const msg = document.getElementById('share-msg');
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    function say(text) {
+      msg.textContent = text;
+      clearTimeout(say.t);
+      say.t = setTimeout(function () { msg.textContent = ''; }, 6000);
+    }
+    function copyLink(after) {
       navigator.clipboard.writeText(url).then(function () {
         copyBtn.textContent = '복사했어요';
         setTimeout(function () { copyBtn.textContent = '링크 복사'; }, 2000);
+        if (after) say(after);
       }, function () { window.prompt('아래 주소를 복사해 주세요', url); });
     }
-    copyBtn.addEventListener('click', copyLink);
+    copyBtn.addEventListener('click', function () { copyLink(); });
+
+    // 카카오톡 공유: 키가 있으면 카카오 공식 공유, 없으면 휴대폰은 공유 창, PC는 링크 복사
+    let kakaoReady = null;
+    function loadKakao() {
+      if (kakaoReady) return kakaoReady;
+      kakaoReady = new Promise(function (resolve, reject) {
+        const s = document.createElement('script');
+        s.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js';
+        s.crossOrigin = 'anonymous';
+        s.onload = function () {
+          try { if (!window.Kakao.isInitialized()) window.Kakao.init(KAKAO_JS_KEY); resolve(window.Kakao); }
+          catch (e) { reject(e); }
+        };
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+      return kakaoReady;
+    }
+    if (KAKAO_JS_KEY) loadKakao().catch(function () {});
+    kakaoBtn.addEventListener('click', function () {
+      if (KAKAO_JS_KEY) {
+        loadKakao().then(function (Kakao) {
+          Kakao.Share.sendDefault({
+            objectType: 'feed',
+            content: {
+              title: title,
+              description: desc,
+              imageUrl: 'https://thiaoouba-message.pages.dev/images/hero.png',
+              link: { mobileWebUrl: url, webUrl: url }
+            },
+            buttons: [{ title: '홈피 둘러보기', link: { mobileWebUrl: url, webUrl: url } }]
+          });
+        }).catch(function () { copyLink('링크를 복사했어요. 카카오톡 대화창에 붙여 넣어 보내 주세요.'); });
+      } else if (isMobile && navigator.share) {
+        navigator.share({ title: title, text: desc, url: url }).catch(function () {});
+      } else {
+        copyLink('링크를 복사했어요. PC 카카오톡 대화창에 붙여 넣기(Ctrl+V) 하면 됩니다.');
+      }
+    });
     shareBtn.addEventListener('click', function () {
       if (navigator.share) {
-        navigator.share({ title: '마음의 주권을 회복하는 홈피', text: '불안하고 공허한 마음, 내가 주인이 되는 법을 함께 찾는 곳', url: url }).catch(function () {});
+        navigator.share({ title: title, text: desc, url: url }).catch(function () {});
       } else {
-        copyLink();
+        copyLink('링크를 복사했어요. 보내고 싶은 곳에 붙여 넣어 주세요.');
       }
     });
   })();
