@@ -60,6 +60,14 @@
   .logo { font-family: 'Gowun Batang', serif; font-size: 1.35rem; font-weight: 700; color: var(--gold); letter-spacing: 0.04em; }
   .nav ul { display: flex; gap: 28px; list-style: none; font-size: 0.95rem; color: var(--muted); }
   .nav ul a:hover { color: var(--text); }
+  @media (max-width: 900px) { .nav ul { gap: 16px; font-size: 0.88rem; } }
+  #reading { border-top: 1px solid rgba(255,255,255,0.06); }
+  .topics-grid.reading-grid { grid-template-columns: repeat(2, 1fr); max-width: 900px; margin: 36px auto 0; }
+  .reading-grid .topic .num { font-family: inherit; font-size: 0.85rem; font-weight: 700; }
+  .reading-grid .topic h3 { font-family: 'Gowun Batang', serif; font-size: 1.25rem; line-height: 1.5; }
+  .reading-grid .topic { display: flex; flex-direction: column; align-items: flex-start; }
+  .reading-grid .topic:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .reading-grid .topic-link { margin-top: auto; padding-top: 16px; }
 
   /* 첫 화면 */
   .hero {
@@ -317,6 +325,7 @@
     .comments-panel { padding: 18px 14px; }
     .today-card { padding: 32px 18px; }
     .path-list { grid-template-columns: 1fr; }
+    .topics-grid.reading-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -327,6 +336,7 @@
     <a href="#" class="logo">COSVIVA</a>
     <ul>
       <li><a href="#start">처음 오셨나요</a></li>
+      <li><a href="#reading">읽을거리</a></li>
       <li><a href="#worries">고민별 영상</a></li>
       <li><a href="#seven-days">7일 실천</a></li>
       <li><a href="#today">오늘의 문장</a></li>
@@ -396,6 +406,51 @@
   </div>
 </section>
 
+<!-- 읽을거리 -->
+<section id="reading">
+  <div class="wrap">
+    <div class="section-title">
+      <small>READING</small>
+      <h2>읽을거리</h2>
+    </div>
+    <div class="start-intro">
+      <p>영상을 볼 여유가 없거나 글이 더 편한 날을 위해 모았습니다. 해설 글 네 편은 영상 이야기에 연구 자료와 운영자의 경험을 더한 것이고, 모든 글에 바로 해 볼 수 있는 연습이 있습니다. 영상을 보지 않고 글만 읽어도 됩니다.</p>
+    </div>
+    <div class="topics-grid reading-grid">
+      <article class="topic video-topic">
+        <div class="num">명상 · 약 5분</div>
+        <h3><a class="topic-main" href="./meditation-purpose.html">명상의 진짜 목적은 마음을 비우는 것이 아니다</a></h3>
+        <p>잡생각 때문에 명상을 그만둔 적이 있다면 읽어 보세요. 생각을 없애는 대신 바라보는 법과 5분 호흡 연습을 담았습니다.</p>
+        <span class="topic-link" aria-hidden="true">글 읽기 →</span>
+      </article>
+      <article class="topic video-topic">
+        <div class="num">감정 · 약 7분</div>
+        <h3><a class="topic-main" href="./feelings-and-mind.html">왜 머리로는 아는데 마음은 내 맘대로 안 될까?</a></h3>
+        <p>괜찮다고 타일러도 가슴이 답답한 날을 위한 글입니다. 감정을 누르지 않고 이름을 붙이는 3분 연습을 해 봅니다.</p>
+        <span class="topic-link" aria-hidden="true">글 읽기 →</span>
+      </article>
+      <article class="topic video-topic">
+        <div class="num">뉴스와 휴대폰 · 약 6분</div>
+        <h3><a class="topic-main" href="./information-and-mind.html">정보의 홍수 속에서 내 삶의 주권을 지키는 법</a></h3>
+        <p>뉴스를 보고 나면 괜히 불안해지는 분께 권합니다. 소식을 믿기 전에 던질 네 가지 질문을 정리했습니다.</p>
+        <span class="topic-link" aria-hidden="true">글 읽기 →</span>
+      </article>
+      <article class="topic video-topic">
+        <div class="num">관계와 용서 · 약 7분</div>
+        <h3><a class="topic-main" href="./fear-and-control.html">깨어 있는 자의 삶: 두려움과 통제를 넘어</a></h3>
+        <p>사랑해서 한 말이 통제가 되거나, 미운 사람이 마음에서 떠나지 않을 때 읽어 보세요. 용서와 화해가 어떻게 다른지도 다룹니다.</p>
+        <span class="topic-link" aria-hidden="true">글 읽기 →</span>
+      </article>
+      <article class="topic video-topic">
+        <div class="num">생활 연습 · 약 3분</div>
+        <h3><a class="topic-main" href="./guide.html">일상에서 해 보는 세 가지 성찰 연습</a></h3>
+        <p>사실과 해석 나눠 적기, 공감하면서 선 지키기, 오늘 할 일 하나 정하기를 예문과 함께 소개합니다.</p>
+        <span class="topic-link" aria-hidden="true">글 읽기 →</span>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- 고민별 입구 -->
 <section class="core" id="worries">
   <div class="wrap">
@@ -440,7 +495,8 @@
         <p class="when">가까운 사람에게 상처받고, 사랑이 집착처럼 느껴질 때.</p>
         <p class="guide">가까운 사람의 말은 유난히 오래 남습니다. 용서와 사랑, 그리고 사람 사이에서 감정이 번지는 까닭을 다룹니다. 용서가 상처 주는 관계를 참고 견디라는 뜻은 아닙니다.</p>
         <p class="try"><b>지금 해 보기</b>그 사람에게 바랐던 것을 한 문장으로 적어 보세요. 보내지 않아도 됩니다.</p>
-        <ul class="topic-videos" aria-label="관계가 힘들 때 볼 영상">
+        <ul class="topic-videos" aria-label="관계가 힘들 때 볼 영상과 글">
+          <li><a href="./fear-and-control.html"><span class="v-tag">글 7분</span><span class="v-title">두려움과 통제를 넘어: 해설 글과 5분 연습</span></a></li>
           <li><a href="https://www.youtube.com/watch?v=jUKDzQN7kF0" target="_blank" rel="noopener"><span class="v-tag">18분</span><span class="v-title">두려움과 통제를 넘어: 용서와 사랑의 실천</span></a></li>
           <li><a href="https://www.youtube.com/watch?v=UIBIE0660IY" target="_blank" rel="noopener"><span class="v-tag ext">1분</span><span class="v-title">왜 인간은 같은 감정으로 연결될까?</span></a></li>
           <li><a href="https://www.youtube.com/watch?v=sfUhS9ljPkQ" target="_blank" rel="noopener"><span class="v-tag ext">10분</span><span class="v-title">천생연분을 만나기 위한 조건</span></a></li>

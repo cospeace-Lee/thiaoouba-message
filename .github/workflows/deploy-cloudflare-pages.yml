@@ -26,7 +26,7 @@ jobs:
         run: |
           set -eu
           mkdir -p dist
-          for file in index.html guide.html meditation-purpose.html feelings-and-mind.html information-and-mind.html privacy.html ads.txt robots.txt sitemap.xml; do
+          for file in index.html guide.html meditation-purpose.html feelings-and-mind.html information-and-mind.html fear-and-control.html privacy.html ads.txt robots.txt sitemap.xml; do
             test -s "$file"
             cp "$file" dist/
           done
