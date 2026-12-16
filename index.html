@@ -200,7 +200,7 @@
   .start-intro { margin-top: -24px; }
   .start-intro p + p, .start-outro p + p { margin-top: 14px; }
   .start-outro { margin-top: 36px; }
-  .start-outro a { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
+  .start-intro a, .start-outro a { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
   .start-outro .note { color: var(--muted); font-size: 0.9rem; }
   .owner-note { margin: 0 0 24px; padding: 20px 24px; border-left: 3px solid var(--gold); background: var(--gold-soft); border-radius: 0 12px 12px 0; }
   .owner-note figcaption { color: var(--gold); font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
@@ -219,6 +219,11 @@
   /* 고민별 입구 */
   .worries-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
   .worry .num { font-size: 1rem; }
+  .worry > p.when { color: var(--text); margin-bottom: 10px; }
+  .worry > p.guide { margin-bottom: 12px; }
+  .worry > p.try { margin-bottom: 20px; padding: 12px 14px; border-radius: 10px; background: var(--gold-soft); color: var(--text); font-size: 0.9rem; }
+  .worry > p.try b { display: block; color: var(--gold); font-size: 0.82rem; }
+  .help-note { margin-top: 20px; padding: 18px 22px; border: 1px solid var(--gold); border-radius: 12px; }
   .worry h3 { font-family: 'Gowun Batang', serif; font-size: 1.3rem; }
 
   /* 7일 실천 */
@@ -293,6 +298,7 @@
     .start-card { grid-template-columns: 1fr; }
     .start-card .body { padding: 16px 18px 20px; }
     .start-banner { aspect-ratio: 4 / 3; object-fit: cover; object-position: 66% 50%; }
+    .worry-banner { object-position: 88% 50%; }
     .nav ul { gap: 14px; max-width: calc(100vw - 130px); overflow-x: auto; white-space: nowrap; font-size: 0.84rem; }
     .hero { padding: 80px 0 240px; background: linear-gradient(to bottom, var(--bg) 0, var(--bg) calc(100% - 600px), rgba(15,20,36,0.4) calc(100% - 420px), rgba(15,20,36,0.1) 82%, var(--bg) 100%), url('./images/hero-bg.webp') 66% 100% / auto 600px no-repeat var(--bg); }
     .btn-line { margin: 12px 0 0; }
@@ -387,72 +393,92 @@
       <small>BY WORRY</small>
       <h2>지금 어떤 마음이신가요?</h2>
     </div>
-    <p class="topics-hint">내 고민과 가까운 곳을 눌러 보세요. <b>짧게</b>는 5분 안팎, <b>깊게</b>는 20분 이상 영상입니다.</p>
+    <div class="start-intro">
+      <p>마음이 힘들 때는 긴 설명보다 지금 내 상태에 맞는 한마디가 더 반갑습니다. 아래 여섯 가지 가운데 오늘의 나와 가장 가까운 것을 하나만 골라 보세요.</p>
+      <p>딱 맞는 것이 없어도 괜찮습니다. 고르기조차 힘든 날에는 여섯 번째 <a href="#worry-rest">지친 마음을 쉬고 싶을 때</a>에서 음악부터 들어 보세요.</p>
+    </div>
+    <img class="start-banner worry-banner" src="./images/worry-lanterns.webp" alt="새벽 호숫가에 앉아 여섯 개의 등불 가운데 하나로 손을 뻗는 사람" loading="lazy" width="1376" height="590">
     <div class="topics-grid worries-grid">
       <article class="topic video-topic worry" id="worry-anxiety">
         <div class="num">01</div>
         <h3><a class="topic-main" href="https://www.youtube.com/watch?v=sFve6k5CNh8" target="_blank" rel="noopener" aria-label="불안할 때 — 대표 영상 보기 (새 창)">불안할 때</a></h3>
-        <p>이유 없이 가슴이 답답하고, 걱정이 멈추지 않을 때.</p>
+        <p class="when">이유 없이 가슴이 답답하고, 걱정이 멈추지 않을 때.</p>
+        <p class="guide">걱정을 멈추려고 애쓸수록 걱정이 더 커지는 날이 있습니다. 여기서는 불안을 없애기보다 알아차리는 연습부터 시작합니다.</p>
+        <p class="try"><b>지금 해 보기</b>걱정 하나를 적고, 오늘 할 수 있는 일과 할 수 없는 일로 나눠 보세요.</p>
         <ul class="topic-videos" aria-label="불안할 때 볼 영상">
-          <li><a href="https://www.youtube.com/watch?v=sFve6k5CNh8" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">머리로는 아는데 마음은 왜 내 맘대로 안 될까</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=1D3qA7mpf9s" target="_blank" rel="noopener"><span class="v-tag ext">짧게</span><span class="v-title">명상의 진짜 목적은 마음을 비우는 것이 아니다</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=MOta5n2b7yw" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">꿈과 무의식: 밤마다 펼쳐지는 영혼의 충전소</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=KaYQMc9M2as" target="_blank" rel="noopener"><span class="v-tag ext">음악</span><span class="v-title">불안을 풀어 주는 432Hz 플루트 명상</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=sFve6k5CNh8" target="_blank" rel="noopener"><span class="v-tag">19분</span><span class="v-title">머리로는 아는데 마음은 왜 내 맘대로 안 될까</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=1D3qA7mpf9s" target="_blank" rel="noopener"><span class="v-tag ext">4분</span><span class="v-title">명상의 진짜 목적은 마음을 비우는 것이 아니다</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=MOta5n2b7yw" target="_blank" rel="noopener"><span class="v-tag">22분</span><span class="v-title">꿈과 무의식: 밤마다 펼쳐지는 영혼의 충전소</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=KaYQMc9M2as" target="_blank" rel="noopener"><span class="v-tag ext">음악 21분</span><span class="v-title">불안을 풀어 주는 432Hz 플루트 명상</span></a></li>
         </ul>
       </article>
       <article class="topic video-topic worry" id="worry-empty">
         <div class="num">02</div>
         <h3><a class="topic-main" href="https://www.youtube.com/watch?v=wGIeiK01ZOM" target="_blank" rel="noopener" aria-label="삶이 공허할 때 — 대표 영상 보기 (새 창)">삶이 공허할 때</a></h3>
-        <p>열심히 사는데도 허무하고, 내가 누구인지 모르겠을 때.</p>
+        <p class="when">열심히 사는데도 허무하고, 내가 누구인지 모르겠을 때.</p>
+        <p class="guide">할 일을 다 해냈는데도 마음 한쪽이 빈 것 같을 때가 있습니다. 무엇을 더 채울지 묻기 전에, 내가 누구인지 돌아보는 영상을 모았습니다.</p>
+        <p class="try"><b>지금 해 보기</b>이번 주에 잠깐이라도 마음이 편했던 순간을 하나 떠올려 보세요.</p>
         <ul class="topic-videos" aria-label="삶이 공허할 때 볼 영상">
-          <li><a href="https://www.youtube.com/watch?v=wGIeiK01ZOM" target="_blank" rel="noopener"><span class="v-tag ext">짧게</span><span class="v-title">나는 생각이 아니야 — 잊고 있던 진짜 나</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=J173dLYxSvk" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">가장 아름다운 사원은 네 안에 있다</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=NrRKBvUbIkM" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">몸 너머의 나: 인간 존재의 설계도</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=wGIeiK01ZOM" target="_blank" rel="noopener"><span class="v-tag ext">노래 3분</span><span class="v-title">나는 생각이 아니야 — 잊고 있던 진짜 나</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=J173dLYxSvk" target="_blank" rel="noopener"><span class="v-tag">26분</span><span class="v-title">가장 아름다운 사원은 네 안에 있다</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=NrRKBvUbIkM" target="_blank" rel="noopener"><span class="v-tag">9분</span><span class="v-title">몸 너머의 나: 인간 존재의 설계도</span></a></li>
         </ul>
       </article>
       <article class="topic video-topic worry" id="worry-relationship">
         <div class="num">03</div>
         <h3><a class="topic-main" href="https://www.youtube.com/watch?v=jUKDzQN7kF0" target="_blank" rel="noopener" aria-label="관계가 힘들 때 — 대표 영상 보기 (새 창)">관계가 힘들 때</a></h3>
-        <p>가까운 사람에게 상처받고, 사랑이 집착처럼 느껴질 때.</p>
+        <p class="when">가까운 사람에게 상처받고, 사랑이 집착처럼 느껴질 때.</p>
+        <p class="guide">가까운 사람의 말은 유난히 오래 남습니다. 용서와 사랑, 그리고 사람 사이에서 감정이 번지는 까닭을 다룹니다. 용서가 상처 주는 관계를 참고 견디라는 뜻은 아닙니다.</p>
+        <p class="try"><b>지금 해 보기</b>그 사람에게 바랐던 것을 한 문장으로 적어 보세요. 보내지 않아도 됩니다.</p>
         <ul class="topic-videos" aria-label="관계가 힘들 때 볼 영상">
-          <li><a href="https://www.youtube.com/watch?v=jUKDzQN7kF0" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">두려움과 통제를 넘어: 용서와 사랑의 실천</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=UIBIE0660IY" target="_blank" rel="noopener"><span class="v-tag ext">짧게</span><span class="v-title">왜 인간은 같은 감정으로 연결될까?</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=sfUhS9ljPkQ" target="_blank" rel="noopener"><span class="v-tag ext">짧게</span><span class="v-title">천생연분을 만나기 위한 조건</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=4KhAbMTSeXo" target="_blank" rel="noopener"><span class="v-tag ext">짧게</span><span class="v-title">보편적 사랑의 본질</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=jUKDzQN7kF0" target="_blank" rel="noopener"><span class="v-tag">18분</span><span class="v-title">두려움과 통제를 넘어: 용서와 사랑의 실천</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=UIBIE0660IY" target="_blank" rel="noopener"><span class="v-tag ext">1분</span><span class="v-title">왜 인간은 같은 감정으로 연결될까?</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=sfUhS9ljPkQ" target="_blank" rel="noopener"><span class="v-tag ext">10분</span><span class="v-title">천생연분을 만나기 위한 조건</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=4KhAbMTSeXo" target="_blank" rel="noopener"><span class="v-tag ext">2분</span><span class="v-title">보편적 사랑의 본질</span></a></li>
         </ul>
       </article>
       <article class="topic video-topic worry" id="worry-swayed">
         <div class="num">04</div>
         <h3><a class="topic-main" href="https://www.youtube.com/watch?v=qWkqPWGNi5c" target="_blank" rel="noopener" aria-label="남에게 휘둘릴 때 — 대표 영상 보기 (새 창)">남에게 휘둘릴 때</a></h3>
-        <p>남의 말과 분위기에 끌려다니고, 내 생각을 잃어버린 것 같을 때.</p>
+        <p class="when">남의 말과 분위기에 끌려다니고, 내 생각을 잃어버린 것 같을 때.</p>
+        <p class="guide">거절하지 못해 후회하고, 모두가 맞다고 하니 내 생각이 틀린 것 같을 때 보세요. 군중과 정보 속에서 내 판단을 지키는 이야기입니다.</p>
+        <p class="try"><b>지금 해 보기</b>다음 부탁을 받으면 "생각해 보고 알려 드릴게요"라고 말해 보세요.</p>
         <ul class="topic-videos" aria-label="남에게 휘둘릴 때 볼 영상">
-          <li><a href="https://www.youtube.com/watch?v=qWkqPWGNi5c" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">군중 심리를 넘어 내면의 거인을 깨우는 법</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=2scDSQ0auck" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">정보의 홍수 속에서 삶의 주권 지키기</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=RDP33tnttXQ" target="_blank" rel="noopener"><span class="v-tag ext">짧게</span><span class="v-title">왜 군중 속에서는 개인의 의식이 약해질까?</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=qWkqPWGNi5c" target="_blank" rel="noopener"><span class="v-tag">12분</span><span class="v-title">군중 심리를 넘어 내면의 거인을 깨우는 법</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=2scDSQ0auck" target="_blank" rel="noopener"><span class="v-tag">22분</span><span class="v-title">정보의 홍수 속에서 삶의 주권 지키기</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=RDP33tnttXQ" target="_blank" rel="noopener"><span class="v-tag ext">3분</span><span class="v-title">왜 군중 속에서는 개인의 의식이 약해질까?</span></a></li>
         </ul>
       </article>
       <article class="topic video-topic worry" id="worry-suffering">
         <div class="num">05</div>
         <h3><a class="topic-main" href="https://www.youtube.com/watch?v=aZQHdy82ENE" target="_blank" rel="noopener" aria-label="고통의 이유가 궁금할 때 — 대표 영상 보기 (새 창)">고통의 이유가 궁금할 때</a></h3>
-        <p>왜 하필 나에게 이런 일이 일어나는지 묻고 싶을 때.</p>
+        <p class="when">왜 하필 나에게 이런 일이 일어나는지 묻고 싶을 때.</p>
+        <p class="guide">"왜 하필 나일까"라는 물음에 누구나 받아들일 만한 답은 없을지도 모릅니다. 이 영상들은 티아우바 메시지가 고통을 바라보는 한 가지 관점을 전합니다. 힘든 일을 겪은 것이 당신의 잘못이라는 뜻은 아닙니다.</p>
+        <p class="try"><b>지금 해 보기</b>이 일을 겪는 나에게, 친한 친구에게 하듯 한마디를 건네 보세요.</p>
         <ul class="topic-videos" aria-label="고통의 이유가 궁금할 때 볼 영상">
-          <li><a href="https://www.youtube.com/watch?v=aZQHdy82ENE" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">죽음의 문턱과 영혼의 여정</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=7HGkrn7lvQY" target="_blank" rel="noopener"><span class="v-tag ext">짧게</span><span class="v-title">당신이 전생을 잊어야만 했던 이유</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=BWJYG3FdTws" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">지구는 어떤 학교인가: 행성 등급 이야기</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=omtJME52m94" target="_blank" rel="noopener"><span class="v-tag ext">짧게</span><span class="v-title">자유의지, 스스로 자라도록 허락된 힘</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=aZQHdy82ENE" target="_blank" rel="noopener"><span class="v-tag">15분</span><span class="v-title">죽음의 문턱과 영혼의 여정</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=7HGkrn7lvQY" target="_blank" rel="noopener"><span class="v-tag ext">3분</span><span class="v-title">당신이 전생을 잊어야만 했던 이유</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=BWJYG3FdTws" target="_blank" rel="noopener"><span class="v-tag">9분</span><span class="v-title">지구는 어떤 학교인가: 행성 등급 이야기</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=omtJME52m94" target="_blank" rel="noopener"><span class="v-tag ext">2분</span><span class="v-title">자유의지, 스스로 자라도록 허락된 힘</span></a></li>
         </ul>
       </article>
       <article class="topic video-topic worry" id="worry-rest">
         <div class="num">06</div>
         <h3><a class="topic-main" href="https://www.youtube.com/watch?v=iV2QA8e3xU4" target="_blank" rel="noopener" aria-label="지친 마음을 쉬고 싶을 때 — 대표 영상 보기 (새 창)">지친 마음을 쉬고 싶을 때</a></h3>
-        <p>말보다 조용한 소리가 필요한 밤에.</p>
+        <p class="when">말보다 조용한 소리가 필요한 밤에.</p>
+        <p class="guide">아무 말도 듣고 싶지 않은 밤을 위한 음악입니다. 무엇을 깨달으려 하지 않아도 됩니다.</p>
+        <p class="try"><b>지금 해 보기</b>화면을 엎어 두고 소리만 들어 보세요.</p>
         <ul class="topic-videos" aria-label="지친 마음을 쉬고 싶을 때 들을 음악">
-          <li><a href="https://www.youtube.com/watch?v=iV2QA8e3xU4" target="_blank" rel="noopener"><span class="v-tag ext">음악</span><span class="v-title">지친 영혼을 안아 줄 2분의 선율</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=UyTcxYmCEVE" target="_blank" rel="noopener"><span class="v-tag ext">음악</span><span class="v-title">조선의 묵향: 528Hz 명상음악</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=KaYQMc9M2as" target="_blank" rel="noopener"><span class="v-tag ext">음악</span><span class="v-title">432Hz 인디언 플루트: 깊은 잠</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=Er1kyk8OK2Y" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">소리·색채·진동으로 마음을 밝히는 법</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=iV2QA8e3xU4" target="_blank" rel="noopener"><span class="v-tag ext">음악 3분</span><span class="v-title">지친 영혼을 안아 줄 선율</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=UyTcxYmCEVE" target="_blank" rel="noopener"><span class="v-tag ext">음악 8분</span><span class="v-title">조선의 묵향: 528Hz 명상음악</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=KaYQMc9M2as" target="_blank" rel="noopener"><span class="v-tag ext">음악 21분</span><span class="v-title">432Hz 인디언 플루트: 깊은 잠</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=Er1kyk8OK2Y" target="_blank" rel="noopener"><span class="v-tag">26분</span><span class="v-title">소리·색채·진동으로 마음을 밝히는 법</span></a></li>
         </ul>
       </article>
+    </div>
+    <div class="start-outro">
+      <p>이곳의 영상과 글은 상담이나 치료를 대신하지 않습니다. 힘든 마음이 오래가거나 일상이 어려우면 전문가와 이야기해 보세요.</p>
+      <p class="help-note"><strong>죽고 싶은 생각이 들면 혼자 견디지 말고 자살예방 상담전화 <a href="tel:109">109</a>로 전화하세요. 24시간 열려 있습니다.</strong></p>
     </div>
   </div>
 </section>
