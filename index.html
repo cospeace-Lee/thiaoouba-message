@@ -293,7 +293,7 @@
   .today-note { max-width: 760px; margin: 16px auto 0; color: var(--muted); font-size: 0.84rem; text-align: center; }
 
   /* 처음 오셨나요? 7편 순서 (Daily Stoic "Start Here" + 세바시 시리즈) */
-  .path-progress { max-width: 420px; margin: -24px auto 36px; text-align: center; color: var(--muted); font-size: 0.92rem; }
+  .path-progress { max-width: 420px; margin: 0 auto 32px; text-align: center; color: var(--muted); font-size: 0.92rem; }
   .path-bar { height: 6px; margin-top: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
   .path-bar i { display: block; height: 100%; width: 0; background: var(--gold); transition: width 0.3s; }
   .path-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
@@ -303,6 +303,9 @@
   .path-item h3 { font-size: 1.05rem; line-height: 1.5; margin: 0 4px 6px; }
   .path-item h3 a:hover { color: var(--gold); }
   .path-item p { color: var(--muted); font-size: 0.9rem; margin: 0 4px 12px; }
+  .path-item p.ask { color: var(--text); }
+  .path-item p.ask b { display: block; color: var(--gold); font-size: 0.82rem; }
+  .path-item p a { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
   .path-done { margin: auto 4px 0; display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.88rem; cursor: pointer; }
   .path-done input { accent-color: var(--gold); width: 16px; height: 16px; }
 
@@ -314,6 +317,7 @@
     .start-banner { aspect-ratio: 4 / 3; object-fit: cover; object-position: 66% 50%; }
     .worry-banner { object-position: 88% 50%; }
     .days-banner { object-position: 59% 50%; }
+    .series-banner { object-position: 71% 50%; }
     .day { grid-template-columns: 1fr; gap: 6px; }
     .nav ul { gap: 14px; max-width: calc(100vw - 130px); overflow-x: auto; white-space: nowrap; font-size: 0.84rem; }
     .hero { padding: 80px 0 240px; background: linear-gradient(to bottom, var(--bg) 0, var(--bg) calc(100% - 600px), rgba(15,20,36,0.4) calc(100% - 420px), rgba(15,20,36,0.1) 82%, var(--bg) 100%), url('./images/hero-bg.webp') 66% 100% / auto 600px no-repeat var(--bg); }
@@ -606,6 +610,12 @@
       <small>THE SERIES</small>
       <h2>더 깊이: 핵심 메시지 7부작, 순서대로</h2>
     </div>
+    <div class="start-intro">
+      <p>영상 몇 편을 보고 이 채널이 말하는 세계가 궁금해졌다면, 이제 처음부터 차례로 볼 때입니다. 7부작은 ‘나는 누구인가’에서 시작해 마음의 원리와 매일의 실천을 지나, 함께 사는 세상 이야기로 끝납니다.</p>
+      <p>바탕이 된 책은 미셸 데마르케의 《티아우바 예언》입니다. 책의 내용을 사실로 믿어야 볼 수 있는 것은 아닙니다. 마음에 닿는 말은 담아 두고, 의심스러운 말은 물음표를 붙여 두세요.</p>
+      <p>일곱 편을 모두 합하면 약 두 시간입니다. 하루에 한 편이면 일주일, 주말에 한 편씩이면 두 달이 채 걸리지 않습니다.</p>
+    </div>
+    <img class="start-banner series-banner" src="./images/series-steps.webp" alt="새벽 언덕에 놓인 일곱 개의 계단 가운데 셋째 계단에 서서 언덕 위 소나무를 바라보는 사람의 뒷모습" loading="lazy" width="1376" height="590">
     <div class="path-progress">
       <span id="path-count">핵심 메시지 7편 중 0편 봤어요</span>
       <div class="path-bar"><i id="path-bar"></i></div>
@@ -613,54 +623,68 @@
     <ol class="path-list" id="path-list">
       <li class="path-item" data-id="NrRKBvUbIkM">
         <a class="thumb" href="https://www.youtube.com/watch?v=NrRKBvUbIkM" target="_blank" rel="noopener" aria-label="1단계 영상 보기 (새 창)"><img src="https://i.ytimg.com/vi/NrRKBvUbIkM/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></a>
-        <div class="path-step">1단계 · 나는 누구인가</div>
+        <div class="path-step">1단계 · 나는 누구인가 · 9분</div>
         <h3><a href="https://www.youtube.com/watch?v=NrRKBvUbIkM" target="_blank" rel="noopener">육체는 영혼이 빚어내는 도구일 뿐이다</a></h3>
-        <p>몸 너머의 나, 인간 존재의 설계도를 처음으로 그려 봅니다.</p>
+        <p>거울 속의 몸이 나의 전부일까요? 몸을 영혼이 잠시 쓰는 도구로 보는 관점에서 출발해, 직감과 데자뷔 이야기까지 이어집니다.</p>
+        <p class="ask"><b>보고 나서</b>이름과 직업을 빼고 나를 소개한다면 뭐라고 할까요?</p>
         <label class="path-done"><input type="checkbox"> 봤어요</label>
       </li>
       <li class="path-item" data-id="aZQHdy82ENE">
         <a class="thumb" href="https://www.youtube.com/watch?v=aZQHdy82ENE" target="_blank" rel="noopener" aria-label="2단계 영상 보기 (새 창)"><img src="https://i.ytimg.com/vi/aZQHdy82ENE/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></a>
-        <div class="path-step">2단계 · 왜 사는가</div>
+        <div class="path-step">2단계 · 왜 사는가 · 15분</div>
         <h3><a href="https://www.youtube.com/watch?v=aZQHdy82ENE" target="_blank" rel="noopener">죽음의 문턱과 환생의 우주 법칙</a></h3>
-        <p>삶의 목적, 그리고 우리가 여기서 무엇을 배우는지 살펴봅니다.</p>
+        <p>임사체험 사례와 환생 이야기를 통해, 우리가 이 삶에서 무엇을 배우는지 묻습니다. 곁에 있는 사람과 오늘이 소중한 까닭으로 돌아오는 이야기입니다.</p>
+        <p class="ask"><b>보고 나서</b>오늘 고맙다고 말하고 싶은 사람은 누구인가요?</p>
         <label class="path-done"><input type="checkbox"> 봤어요</label>
       </li>
       <li class="path-item" data-id="sFve6k5CNh8">
         <a class="thumb" href="https://www.youtube.com/watch?v=sFve6k5CNh8" target="_blank" rel="noopener" aria-label="3단계 영상 보기 (새 창)"><img src="https://i.ytimg.com/vi/sFve6k5CNh8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></a>
-        <div class="path-step">3단계 · 마음의 원리</div>
+        <div class="path-step">3단계 · 마음의 원리 · 19분</div>
         <h3><a href="https://www.youtube.com/watch?v=sFve6k5CNh8" target="_blank" rel="noopener">내면의 감정과 기억이 작동하는 진짜 원리</a></h3>
-        <p>머리로는 아는데 마음이 따라오지 않는 이유를 들여다봅니다.</p>
+        <p>괜찮다고 타일러도 가슴은 왜 답답할까요? 감정과 기억, 습관이 움직이는 방식을 일상의 비유로 풀어 갑니다.</p>
+        <p class="ask"><b>보고 나서</b>요즘 자꾸 되풀이되는 감정은 무엇인가요?</p>
+        <p><a href="./feelings-and-mind.html">이 영상의 해설 글 읽기</a></p>
         <label class="path-done"><input type="checkbox"> 봤어요</label>
       </li>
       <li class="path-item" data-id="qWkqPWGNi5c">
         <a class="thumb" href="https://www.youtube.com/watch?v=qWkqPWGNi5c" target="_blank" rel="noopener" aria-label="4단계 영상 보기 (새 창)"><img src="https://i.ytimg.com/vi/qWkqPWGNi5c/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></a>
-        <div class="path-step">4단계 · 스스로 서기</div>
+        <div class="path-step">4단계 · 스스로 서기 · 12분</div>
         <h3><a href="https://www.youtube.com/watch?v=qWkqPWGNi5c" target="_blank" rel="noopener">군중 심리를 넘어 내면의 거인을 깨우는 법</a></h3>
-        <p>남들의 생각에 휩쓸리지 않고 내 판단을 믿는 힘을 기릅니다.</p>
+        <p>모두가 그렇다고 하면 정말 그런 것처럼 보입니다. 군중의 분위기에서 한 걸음 물러나 침묵 속에서 내 판단을 되찾는 이야기입니다.</p>
+        <p class="ask"><b>보고 나서</b>남들이 좋다고 해서 고른 것이 있었나요?</p>
         <label class="path-done"><input type="checkbox"> 봤어요</label>
       </li>
       <li class="path-item" data-id="J173dLYxSvk">
         <a class="thumb" href="https://www.youtube.com/watch?v=J173dLYxSvk" target="_blank" rel="noopener" aria-label="5단계 영상 보기 (새 창)"><img src="https://i.ytimg.com/vi/J173dLYxSvk/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></a>
-        <div class="path-step">5단계 · 내 안의 답</div>
+        <div class="path-step">5단계 · 내 안의 답 · 26분</div>
         <h3><a href="https://www.youtube.com/watch?v=J173dLYxSvk" target="_blank" rel="noopener">가장 아름다운 사원은 네 안에 있다</a></h3>
-        <p>바깥이 아니라 내 안에서 답을 찾는 고요함을 연습합니다.</p>
+        <p>여럿이 함께 본 기적과 사람처럼 말하는 기계에 우리는 쉽게 마음을 빼앗깁니다. 바깥의 놀라운 것에서 눈을 돌려 내 안의 고요로 돌아옵니다.</p>
+        <p class="ask"><b>보고 나서</b>답을 찾으려고 가장 먼저 여는 것은 무엇인가요?</p>
         <label class="path-done"><input type="checkbox"> 봤어요</label>
       </li>
       <li class="path-item" data-id="jUKDzQN7kF0">
         <a class="thumb" href="https://www.youtube.com/watch?v=jUKDzQN7kF0" target="_blank" rel="noopener" aria-label="6단계 영상 보기 (새 창)"><img src="https://i.ytimg.com/vi/jUKDzQN7kF0/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></a>
-        <div class="path-step">6단계 · 삶으로 옮기기</div>
+        <div class="path-step">6단계 · 삶으로 옮기기 · 18분</div>
         <h3><a href="https://www.youtube.com/watch?v=jUKDzQN7kF0" target="_blank" rel="noopener">깨어 있는 자의 삶: 14가지 실천</a></h3>
-        <p>용서, 나눔, 통제하지 않는 사랑을 일상에서 실천합니다.</p>
+        <p>앞에서 본 이야기를 생활로 가져옵니다. 두려움을 안고 나아가는 용기, 통제하지 않는 사랑, 용서와 나눔까지 열네 가지를 다룹니다.</p>
+        <p class="ask"><b>보고 나서</b>열네 가지 가운데 이번 주에 해 볼 하나는 무엇인가요?</p>
+        <p><a href="./fear-and-control.html">이 영상의 해설 글 읽기</a></p>
         <label class="path-done"><input type="checkbox"> 봤어요</label>
       </li>
       <li class="path-item" data-id="QJjBJ43vGa8">
         <a class="thumb" href="https://www.youtube.com/watch?v=QJjBJ43vGa8" target="_blank" rel="noopener" aria-label="7단계 영상 보기 (새 창)"><img src="https://i.ytimg.com/vi/QJjBJ43vGa8/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"></a>
-        <div class="path-step">7단계 · 함께 여는 미래</div>
+        <div class="path-step">7단계 · 함께 여는 미래 · 17분</div>
         <h3><a href="https://www.youtube.com/watch?v=QJjBJ43vGa8" target="_blank" rel="noopener">지구가 레벨업하는 날</a></h3>
-        <p>평범한 한 사람의 마음이 세상을 바꾸는 길을 생각해 봅니다.</p>
+        <p>기술은 좋아지는데 마음은 왜 공허할까요? 세상을 바꾸는 힘을 영웅이 아니라, 옆 사람에게 미소를 건네는 평범한 사람에게서 찾습니다.</p>
+        <p class="ask"><b>보고 나서</b>오늘 누구에게 먼저 인사할 수 있을까요?</p>
         <label class="path-done"><input type="checkbox"> 봤어요</label>
       </li>
     </ol>
+    <div class="start-outro">
+      <p>순서를 꼭 지키지 않아도 됩니다. 지금 마음에 걸리는 단계가 있다면 거기서 시작하고, 나중에 첫 편으로 돌아와도 괜찮습니다.</p>
+      <p>2단계는 죽음을 다룹니다. 가까운 사람을 떠나보낸 지 얼마 되지 않았거나 마음이 많이 힘든 때라면 건너뛰어도 됩니다. 죽고 싶은 생각이 들면 자살예방 상담전화 <a href="tel:109">109</a>로 전화하세요. 24시간 열려 있습니다.</p>
+      <p class="note">영혼과 환생에 관한 내용은 과학으로 확인된 사실이 아니라 이 채널이 탐구하는 영적 관점입니다.</p>
+    </div>
     <p class="editorial-note">‘봤어요’ 표시는 이 기기의 브라우저에만 저장됩니다. 7편을 다 보셨다면 아래 8가지 주제에서 확장 메시지까지 이어 보세요.</p>
   </div>
 </section>
