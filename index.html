@@ -196,14 +196,25 @@
   .hero .sub-link:hover { color: var(--gold); }
 
   /* 여기서부터 보세요 */
-  .start-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; }
-  .start-card { background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); transition: border-color .2s, transform .2s; display: flex; flex-direction: column; }
+  .start-intro, .start-outro { max-width: 760px; margin: 0 auto; color: #d3d9e8; }
+  .start-intro { margin-top: -24px; }
+  .start-intro p + p, .start-outro p + p { margin-top: 14px; }
+  .start-outro { margin-top: 36px; }
+  .start-outro a { color: var(--gold); text-decoration: underline; text-underline-offset: 4px; }
+  .start-outro .note { color: var(--muted); font-size: 0.9rem; }
+  .owner-note { margin: 0 0 24px; padding: 20px 24px; border-left: 3px solid var(--gold); background: var(--gold-soft); border-radius: 0 12px 12px 0; }
+  .owner-note figcaption { color: var(--gold); font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
+  .start-banner { display: block; width: 100%; height: auto; border-radius: 16px; margin: 36px 0 28px; }
+  .start-grid { display: grid; gap: 18px; max-width: 860px; margin: 0 auto; }
+  .start-card { background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); transition: border-color .2s, transform .2s; display: grid; grid-template-columns: 280px 1fr; align-items: center; }
   .start-card:hover, .start-card:focus-visible { border-color: var(--gold); transform: translateY(-4px); outline: none; }
-  .start-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: var(--bg-soft); }
-  .start-card .body { padding: 14px 16px 18px; }
+  .start-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: var(--bg-soft); }
+  .start-card .body { padding: 18px 24px; }
   .start-card .step { color: var(--gold); font-size: 0.8rem; font-weight: 700; }
-  .start-card h3 { font-size: 0.98rem; line-height: 1.5; margin: 4px 0 6px; }
-  .start-card p { color: var(--muted); font-size: 0.86rem; line-height: 1.6; }
+  .start-card h3 { font-size: 1.08rem; line-height: 1.5; margin: 4px 0 6px; }
+  .start-card p { color: var(--muted); font-size: 0.93rem; line-height: 1.7; }
+  .start-card .ask { margin-top: 8px; color: var(--text); }
+  .start-card .ask b { color: var(--gold); }
 
   /* 고민별 입구 */
   .worries-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
@@ -279,6 +290,9 @@
   footer { border-top: 1px solid rgba(255,255,255,0.06); padding: 32px 0; text-align: center; color: var(--muted); font-size: 0.88rem; }
 
   @media (max-width: 640px) {
+    .start-card { grid-template-columns: 1fr; }
+    .start-card .body { padding: 16px 18px 20px; }
+    .start-banner { aspect-ratio: 4 / 3; object-fit: cover; object-position: 66% 50%; }
     .nav ul { gap: 14px; max-width: calc(100vw - 130px); overflow-x: auto; white-space: nowrap; font-size: 0.84rem; }
     .hero { padding: 80px 0 240px; background: linear-gradient(to bottom, var(--bg) 0, var(--bg) calc(100% - 600px), rgba(15,20,36,0.4) calc(100% - 420px), rgba(15,20,36,0.1) 82%, var(--bg) 100%), url('./images/hero-bg.webp') 66% 100% / auto 600px no-repeat var(--bg); }
     .btn-line { margin: 12px 0 0; }
@@ -328,28 +342,40 @@
       <small>START HERE</small>
       <h2>처음 오셨다면, 이 다섯 편부터</h2>
     </div>
-    <p class="topics-hint">짧은 영상부터 순서대로 놓았습니다. 누르면 유튜브가 새 창에서 열립니다.</p>
+    <div class="start-intro">
+      <figure class="owner-note">
+        <figcaption>운영자의 한마디</figcaption>
+        <blockquote>처음부터 어려운 이야기를 꺼내고 싶지 않았습니다. 그래서 티아우바를 몰라도 볼 수 있고, 오늘의 내 마음에 바로 비추어 볼 수 있는 영상을 먼저 놓았습니다. 다 믿지 않으셔도 됩니다. 한 문장이라도 마음에 남으면 그것으로 충분합니다.</blockquote>
+      </figure>
+      <p>영상이 350여 편이나 되니 무엇부터 볼지 막막할 수 있습니다. 그래서 처음 오신 분께 권하는 다섯 편을 골랐습니다.</p>
+      <p>앞의 세 편은 3~4분, 뒤의 두 편은 20분 안팎입니다. 생각과 나를 떼어 보는 데서 시작해, 감정이 움직이는 원리를 거쳐, 바깥의 말에 휩쓸리지 않는 법으로 이어집니다. 하루에 한 편이면 충분하고, 마음이 가는 제목부터 보셔도 됩니다.</p>
+    </div>
+    <img class="start-banner" src="./images/start-path.webp" alt="새벽 호수에 놓인 다섯 개의 징검돌 앞에서 첫걸음을 떼려는 사람의 뒷모습" loading="lazy" width="1376" height="590">
     <div class="start-grid">
       <a class="start-card" href="https://www.youtube.com/watch?v=wGIeiK01ZOM" target="_blank" rel="noopener">
         <img src="https://i.ytimg.com/vi/wGIeiK01ZOM/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
-        <div class="body"><div class="step">첫째</div><h3>나는 생각이 아니야</h3><p>머릿속 생각과 '진짜 나'를 떼어 보는 첫걸음.</p></div>
+        <div class="body"><div class="step">첫째 · 노래 · 3분</div><h3>나는 생각이 아니야</h3><p>"나는 왜 이 모양일까" 하는 생각이 떠오를 때, 그 생각을 알아차리는 나도 함께 있습니다. 설명보다 노래로 먼저 만나 보세요.</p><p class="ask"><b>보고 나서</b> 오늘 가장 자주 떠오른 생각은 무엇이었나요?</p></div>
       </a>
       <a class="start-card" href="https://www.youtube.com/watch?v=1D3qA7mpf9s" target="_blank" rel="noopener">
         <img src="https://i.ytimg.com/vi/1D3qA7mpf9s/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
-        <div class="body"><div class="step">둘째</div><h3>명상의 진짜 목적은 마음을 비우는 것이 아니다</h3><p>흔들리는 마음을 다루는 가장 쉬운 연습.</p></div>
+        <div class="body"><div class="step">둘째 · 4분</div><h3>명상의 진짜 목적은 마음을 비우는 것이 아니다</h3><p>눈을 감으면 잡생각만 가득해 명상을 포기한 분께 권합니다. 생각을 없애려 애쓰는 대신 바라보는 법을 이야기합니다.</p><p class="ask"><b>보고 나서</b> 최근에 나도 모르게 욱했던 순간은 언제였나요?</p></div>
       </a>
       <a class="start-card" href="https://www.youtube.com/watch?v=7HGkrn7lvQY" target="_blank" rel="noopener">
         <img src="https://i.ytimg.com/vi/7HGkrn7lvQY/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
-        <div class="body"><div class="step">셋째</div><h3>당신이 전생을 잊어야만 했던 이유</h3><p>지금 이 삶의 고통에도 뜻이 있다면.</p></div>
+        <div class="body"><div class="step">셋째 · 3분</div><h3>당신이 전생을 잊어야만 했던 이유</h3><p>책 《티아우바 예언》에 나오는 '망각의 강' 이야기입니다. 전생을 믿지 않아도 괜찮습니다. 잊는 것이 때로는 도움이 될 수 있는지 생각해 보는 이야기로 보셔도 좋습니다.</p><p class="ask"><b>보고 나서</b> 이제 그만 내려놓고 싶은 기억이 있나요?</p></div>
       </a>
       <a class="start-card" href="https://www.youtube.com/watch?v=sFve6k5CNh8" target="_blank" rel="noopener">
         <img src="https://i.ytimg.com/vi/sFve6k5CNh8/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
-        <div class="body"><div class="step">넷째</div><h3>왜 머리로는 아는데 마음은 내 맘대로 안 될까?</h3><p>감정과 기억이 움직이는 원리를 차근차근.</p></div>
+        <div class="body"><div class="step">넷째 · 19분</div><h3>왜 머리로는 아는데 마음은 내 맘대로 안 될까?</h3><p>화내지 말아야지 다짐하고도 또 화를 낸 날에 보세요. 감정과 기억이 어떻게 움직이는지 일상 속 비유로 풀어 갑니다.</p><p class="ask"><b>보고 나서</b> 나에게 자꾸 되풀이되는 감정은 무엇인가요?</p></div>
       </a>
       <a class="start-card" href="https://www.youtube.com/watch?v=2scDSQ0auck" target="_blank" rel="noopener">
         <img src="https://i.ytimg.com/vi/2scDSQ0auck/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">
-        <div class="body"><div class="step">다섯째</div><h3>정보의 홍수 속에서 내 삶의 주권을 지키는 법</h3><p>남의 말에 휘둘리지 않는 분별력 기르기.</p></div>
+        <div class="body"><div class="step">다섯째 · 22분</div><h3>정보의 홍수 속에서 내 삶의 주권을 지키는 법</h3><p>뉴스와 휴대폰을 보다가 괜히 불안해진 적이 있다면 이 영상을 권합니다. 자극적인 소식에서 잠시 물러나 내 생각을 되찾는 법을 다룹니다.</p><p class="ask"><b>보고 나서</b> 오늘 본 소식 가운데 내게 꼭 필요했던 것은 몇 개였나요?</p></div>
       </a>
+    </div>
+    <div class="start-outro">
+      <p>다섯 편을 다 보지 않아도 괜찮습니다. 한 편을 보고 떠오른 생각을 한 줄 적어 두면 다음 영상을 고르기가 쉬워집니다. 지금 마음에 걸리는 고민이 있다면 아래 <a href="#worries">지금 어떤 마음이신가요?</a>로 바로 가셔도 됩니다.</p>
+      <p class="note">영상 카드를 누르면 유튜브가 새 창에서 열립니다. 영상 속 전생과 영혼 이야기는 과학으로 확인된 사실이 아니라 이 채널이 탐구하는 영적 관점입니다.</p>
     </div>
   </div>
 </section>
