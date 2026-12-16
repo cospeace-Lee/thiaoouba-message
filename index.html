@@ -234,6 +234,10 @@
   .day .watch a:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
   .day .do { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
   .day .do b { color: var(--gold); font-weight: 500; }
+  .day .len { margin-left: 8px; color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+  .day .why { margin-top: 8px; color: #d3d9e8; font-size: 0.95rem; }
+  .day .log { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: var(--gold-soft); color: var(--text); font-size: 0.92rem; }
+  .day .log b { display: block; color: var(--gold); font-size: 0.82rem; }
   .day .do a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 
   /* 공유 */
@@ -299,6 +303,8 @@
     .start-card .body { padding: 16px 18px 20px; }
     .start-banner { aspect-ratio: 4 / 3; object-fit: cover; object-position: 66% 50%; }
     .worry-banner { object-position: 88% 50%; }
+    .days-banner { object-position: 59% 50%; }
+    .day { grid-template-columns: 1fr; gap: 6px; }
     .nav ul { gap: 14px; max-width: calc(100vw - 130px); overflow-x: auto; white-space: nowrap; font-size: 0.84rem; }
     .hero { padding: 80px 0 240px; background: linear-gradient(to bottom, var(--bg) 0, var(--bg) calc(100% - 600px), rgba(15,20,36,0.4) calc(100% - 420px), rgba(15,20,36,0.1) 82%, var(--bg) 100%), url('./images/hero-bg.webp') 66% 100% / auto 600px no-repeat var(--bg); }
     .btn-line { margin: 12px 0 0; }
@@ -490,15 +496,23 @@
       <small>7 DAYS</small>
       <h2>7일 마음 주권 회복 실천</h2>
     </div>
-    <p class="topics-hint">하루에 영상 하나, 실천 하나. 하루 15분이면 충분합니다.</p>
+    <div class="start-intro">
+      <p>좋은 말을 들어도 다음 날이면 잊어버리기 쉽습니다. 그래서 하루에 영상 하나와 작은 실천 하나를 짝지어 일주일 치를 만들었습니다.</p>
+      <p>준비물은 수첩과 펜이면 됩니다. 영상은 짧은 날이 3분, 긴 날이 22분입니다. 시간이 없으면 영상은 건너뛰고 실천만 해도 됩니다. 하루를 빠뜨렸다면 처음으로 돌아가지 말고 그다음 날 것부터 이어 가세요.</p>
+    </div>
+    <img class="start-banner days-banner" src="./images/seven-days.webp" alt="아침 호숫가 나무 선착장에 놓인 빈 수첩과 펜, 찻잔, 나란한 일곱 개의 조약돌" loading="lazy" width="1376" height="590">
     <div class="days">
-      <div class="day"><div class="d">1일</div><div><div class="watch"><a href="https://www.youtube.com/watch?v=wGIeiK01ZOM" target="_blank" rel="noopener">나는 생각이 아니야</a></div><div class="do"><b>실천</b> 하루 세 번, 떠오른 생각에 "아, 이건 생각이구나" 하고 이름 붙여 보기.</div></div></div>
-      <div class="day"><div class="d">2일</div><div><div class="watch"><a href="https://www.youtube.com/watch?v=1D3qA7mpf9s" target="_blank" rel="noopener">명상의 진짜 목적은 마음을 비우는 것이 아니다</a></div><div class="do"><b>실천</b> 자기 전 5분, 숨을 열까지 세고 다시 하나부터 세기.</div></div></div>
-      <div class="day"><div class="d">3일</div><div><div class="watch"><a href="https://www.youtube.com/watch?v=sFve6k5CNh8" target="_blank" rel="noopener">왜 머리로는 아는데 마음은 내 맘대로 안 될까?</a></div><div class="do"><b>실천</b> 마음이 상한 일 하나를 <a href="./guide.html#separate-fact-and-interpretation">사실과 해석으로 나눠 적기</a>.</div></div></div>
-      <div class="day"><div class="d">4일</div><div><div class="watch"><a href="https://www.youtube.com/watch?v=qWkqPWGNi5c" target="_blank" rel="noopener">군중 심리를 넘어 내면의 거인을 깨우는 법</a></div><div class="do"><b>실천</b> 오늘 들은 말 하나를 두고 "이건 내 생각인가, 남의 생각인가" 물어보기.</div></div></div>
-      <div class="day"><div class="d">5일</div><div><div class="watch"><a href="https://www.youtube.com/watch?v=2scDSQ0auck" target="_blank" rel="noopener">정보의 홍수 속에서 내 삶의 주권을 지키는 법</a></div><div class="do"><b>실천</b> 잠들기 한 시간 전에는 휴대폰을 멀리 두기.</div></div></div>
-      <div class="day"><div class="d">6일</div><div><div class="watch"><a href="https://www.youtube.com/watch?v=jUKDzQN7kF0" target="_blank" rel="noopener">깨어 있는 자의 삶: 두려움과 통제를 넘어</a></div><div class="do"><b>실천</b> 마음 쓰이는 사람에게 <a href="./guide.html#kind-boundaries">공감과 경계를 함께 담은 한마디</a> 건네기.</div></div></div>
-      <div class="day"><div class="d">7일</div><div><div class="watch"><a href="https://www.youtube.com/watch?v=zS7bhw1IdfM" target="_blank" rel="noopener">창조적 의지와 시각화의 비밀</a></div><div class="do"><b>실천</b> 내일부터 이어 갈 <a href="./guide.html#small-practice">작은 실천 한 가지</a>를 정하고 적어 두기.</div></div></div>
+      <div class="day"><div class="d">1일</div><div><div class="watch"><a href="https://www.youtube.com/watch?v=wGIeiK01ZOM" target="_blank" rel="noopener">나는 생각이 아니야</a><span class="len">노래 3분</span></div><div class="do"><b>실천</b> 하루 세 번, 떠오른 생각에 "아, 이건 생각이구나" 하고 이름 붙여 보기.</div><p class="why">생각을 멈출 필요는 없습니다. 떠오른 생각에 이름만 붙여도 그 생각에서 한 걸음 물러설 수 있습니다.</p><p class="log"><b>한 줄 기록</b>오늘 가장 자주 떠오른 생각은 ______였다.</p></div></div>
+      <div class="day"><div class="d">2일</div><div><div class="watch"><a href="https://www.youtube.com/watch?v=1D3qA7mpf9s" target="_blank" rel="noopener">명상의 진짜 목적은 마음을 비우는 것이 아니다</a><span class="len">4분</span></div><div class="do"><b>실천</b> 자기 전 5분, 숨을 열까지 세고 다시 하나부터 세기.</div><p class="why">숫자를 놓쳐도 실패가 아닙니다. 놓친 것을 알아차리고 하나로 돌아오는 것까지가 연습입니다. 하다가 불편해지면 멈추세요.</p><p class="log"><b>한 줄 기록</b>숨을 세는 동안 나를 가장 많이 데려간 것은 ______였다.</p></div></div>
+      <div class="day"><div class="d">3일</div><div><div class="watch"><a href="https://www.youtube.com/watch?v=sFve6k5CNh8" target="_blank" rel="noopener">왜 머리로는 아는데 마음은 내 맘대로 안 될까?</a><span class="len">19분</span></div><div class="do"><b>실천</b> 마음이 상한 일 하나를 <a href="./guide.html#separate-fact-and-interpretation">사실과 해석으로 나눠 적기</a>.</div><p class="why">"답장이 없었다"는 사실이고, "나를 무시한다"는 해석입니다. 가장 아픈 일보다 조금 서운했던 일로 시작해 보세요.</p><p class="log"><b>한 줄 기록</b>내가 확실히 아는 것은 ______이고, 짐작한 것은 ______이다.</p></div></div>
+      <div class="day"><div class="d">4일</div><div><div class="watch"><a href="https://www.youtube.com/watch?v=qWkqPWGNi5c" target="_blank" rel="noopener">군중 심리를 넘어 내면의 거인을 깨우는 법</a><span class="len">12분</span></div><div class="do"><b>실천</b> 오늘 들은 말 하나를 두고 "이건 내 생각인가, 남의 생각인가" 물어보기.</div><p class="why">남의 생각이라고 모두 버릴 필요는 없습니다. 들어 보고 내가 고른 것이라면 그것도 내 생각입니다.</p><p class="log"><b>한 줄 기록</b>오늘 남의 말을 듣고 바꾼 결정은 ______였다. 지금 보아도 괜찮은가?</p></div></div>
+      <div class="day"><div class="d">5일</div><div><div class="watch"><a href="https://www.youtube.com/watch?v=2scDSQ0auck" target="_blank" rel="noopener">정보의 홍수 속에서 내 삶의 주권을 지키는 법</a><span class="len">22분</span></div><div class="do"><b>실천</b> 잠들기 한 시간 전에는 휴대폰을 멀리 두기.</div><p class="why">영상은 낮이나 초저녁에 미리 보세요. 휴대폰은 손이 닿지 않는 곳에 두면 참기가 한결 쉽습니다. 급한 연락을 받아야 한다면 소리만 켜 두세요.</p><p class="log"><b>한 줄 기록</b>휴대폰 없이 보낸 시간에 나는 ______을 했다.</p></div></div>
+      <div class="day"><div class="d">6일</div><div><div class="watch"><a href="https://www.youtube.com/watch?v=jUKDzQN7kF0" target="_blank" rel="noopener">깨어 있는 자의 삶: 두려움과 통제를 넘어</a><span class="len">18분</span></div><div class="do"><b>실천</b> 마음 쓰이는 사람에게 <a href="./guide.html#kind-boundaries">공감과 경계를 함께 담은 한마디</a> 건네기.</div><p class="why">편하게 말할 수 있는 사람부터 시작하세요. 나를 위협하거나 해치는 사람에게는 이 실천을 하지 않아도 됩니다. 그럴 때는 믿을 만한 사람이나 전문 기관의 도움이 먼저입니다.</p><p class="log"><b>한 줄 기록</b>내가 이해한 그 사람의 마음은 ______이고, 내가 지킬 선은 ______이다.</p></div></div>
+      <div class="day"><div class="d">7일</div><div><div class="watch"><a href="https://www.youtube.com/watch?v=zS7bhw1IdfM" target="_blank" rel="noopener">창조적 의지와 시각화의 비밀</a><span class="len">15분</span></div><div class="do"><b>실천</b> 내일부터 이어 갈 <a href="./guide.html#small-practice">작은 실천 한 가지</a>를 정하고 적어 두기.</div><p class="why">영상은 마음속 그림이 현실을 바꾼다는 영적 관점을 전합니다. 여기서는 그 그림을 내일 할 수 있는 행동 하나로 옮겨 봅니다.</p><p class="log"><b>한 줄 기록</b>나는 ______을 중요하게 여기므로, 내일 ______을 해 보겠다.</p></div></div>
+    </div>
+    <div class="start-outro">
+      <p>일주일 만에 사람이 달라지지는 않습니다. 일곱 줄의 기록을 이어서 읽으며 되풀이되는 말이 있는지 살펴보세요. 그 말이 다음에 무엇을 돌볼지 알려 줄 수 있습니다.</p>
+      <p>가장 잘 맞았던 실천 하나만 골라 한 주 더 해 보셔도 좋습니다.</p>
     </div>
     <p class="editorial-note">7일을 마치셨다면, 지금 힘들어하는 한 분께 이 홈피를 전해 주세요. 아래 '이 홈피 전하기'에서 링크와 QR코드를 받을 수 있습니다.</p>
   </div>
