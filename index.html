@@ -407,7 +407,6 @@
         <ul class="topic-videos" aria-label="삶이 공허할 때 볼 영상">
           <li><a href="https://www.youtube.com/watch?v=wGIeiK01ZOM" target="_blank" rel="noopener"><span class="v-tag ext">짧게</span><span class="v-title">나는 생각이 아니야 — 잊고 있던 진짜 나</span></a></li>
           <li><a href="https://www.youtube.com/watch?v=J173dLYxSvk" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">가장 아름다운 사원은 네 안에 있다</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=izPhDMW7pF0" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">사라지지 않는 영혼과 삶의 진짜 목적</span></a></li>
           <li><a href="https://www.youtube.com/watch?v=NrRKBvUbIkM" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">몸 너머의 나: 인간 존재의 설계도</span></a></li>
         </ul>
       </article>
@@ -430,7 +429,6 @@
           <li><a href="https://www.youtube.com/watch?v=qWkqPWGNi5c" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">군중 심리를 넘어 내면의 거인을 깨우는 법</span></a></li>
           <li><a href="https://www.youtube.com/watch?v=2scDSQ0auck" target="_blank" rel="noopener"><span class="v-tag">깊게</span><span class="v-title">정보의 홍수 속에서 삶의 주권 지키기</span></a></li>
           <li><a href="https://www.youtube.com/watch?v=RDP33tnttXQ" target="_blank" rel="noopener"><span class="v-tag ext">짧게</span><span class="v-title">왜 군중 속에서는 개인의 의식이 약해질까?</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=nxzltQWAB1w" target="_blank" rel="noopener"><span class="v-tag ext">짧게</span><span class="v-title">왜 우리는 손절을 못할까? 흔들리는 마음의 구조</span></a></li>
         </ul>
       </article>
       <article class="topic video-topic worry" id="worry-suffering">
@@ -573,7 +571,7 @@
       <small>GO DEEPER</small>
       <h2>주제별로 깊이 보기</h2>
     </div>
-    <p class="topics-hint">핵심 메시지 7부작과 확장 메시지 10장을 8가지 주제로 묶었습니다. 주제를 누르면 대표 영상이 새 창에서 열립니다.</p>
+    <p class="topics-hint">핵심 메시지 7부작과 확장 메시지 9장을 8가지 주제로 묶었습니다. 주제를 누르면 대표 영상이 새 창에서 열립니다.</p>
     <div class="topics-grid">
       <article class="topic video-topic">
         <div class="num">01</div>
@@ -590,7 +588,6 @@
         <p>우리는 왜 이 세상에 와서 살아가는가.</p>
         <ul class="topic-videos" aria-label="삶의 목적 관련 영상">
           <li><a href="https://www.youtube.com/watch?v=aZQHdy82ENE" target="_blank" rel="noopener"><span class="v-tag">핵심 2부</span><span class="v-title">죽음의 문턱과 환생의 우주 법칙</span></a></li>
-          <li><a href="https://www.youtube.com/watch?v=izPhDMW7pF0" target="_blank" rel="noopener"><span class="v-tag ext">확장 Ch08</span><span class="v-title">죽음과 사후 과정의 비밀</span></a></li>
         </ul>
       </article>
       <article class="topic video-topic">
@@ -973,6 +970,8 @@
   // youtube-nocookie.com 재생 화면 주소로 바꿔 브라우저에서 바로 재생합니다.
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0) return;
+    // 파일로 직접 열면 출처 정보가 없어 재생 화면이 막히므로(오류 153) 원래 유튜브 주소로 엽니다.
+    if (!/^https?:$/.test(location.protocol)) return;
     const a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     let url;
