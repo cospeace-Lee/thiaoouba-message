@@ -296,7 +296,9 @@
   .today-more { background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
   .today-more:hover, .today-actions a:hover { color: var(--gold); }
   .today-actions a { color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
-  .today-note { max-width: 760px; margin: 16px auto 0; color: var(--muted); font-size: 0.84rem; text-align: center; }
+  .today .start-intro { margin-bottom: 32px; }
+  .today .start-outro { margin-top: 28px; }
+  .today-note { max-width: 760px; margin: 24px auto 0; color: var(--muted); font-size: 0.84rem; text-align: center; }
 
   /* 처음 오셨나요? 7편 순서 (Daily Stoic "Start Here" + 세바시 시리즈) */
   .path-progress { max-width: 420px; margin: 0 auto 32px; text-align: center; color: var(--muted); font-size: 0.92rem; }
@@ -610,6 +612,10 @@
       <small>TODAY</small>
       <h2>오늘의 한 문장</h2>
     </div>
+    <div class="start-intro">
+      <p>영상 한 편 볼 틈도 없는 날이 있습니다. 그런 날에는 문장 하나만 읽고 가셔도 됩니다.</p>
+      <p>먼저 문장을 천천히 읽고, 아래 질문에 떠오르는 대로 답해 보세요. 맞는 답은 없습니다. 바로 떠오르지 않으면 질문만 품고 있다가, 설거지를 하거나 버스를 기다릴 때 다시 꺼내 보아도 좋습니다.</p>
+    </div>
     <div class="today-card">
       <div class="today-date" id="today-date">오늘</div>
       <p class="today-text" id="today-text">나는 몸이 아니라 몸을 입고 배우는 의식입니다.</p>
@@ -619,7 +625,11 @@
         <a id="today-video" href="https://www.youtube.com/watch?v=NrRKBvUbIkM" target="_blank" rel="noopener">이 생각과 이어진 영상 보기</a>
       </div>
     </div>
-    <p class="today-note">문장은 티아우바 메시지를 코스비바가 쉬운 말로 풀어 정리한 것이며, 원문을 그대로 옮긴 인용이 아닙니다. 날마다 새 문장이 나옵니다.</p>
+    <div class="start-outro">
+      <p>답이 떠올랐다면 휴대폰 메모장에 날짜와 함께 한 줄만 적어 두세요. 같은 문장을 다시 만났을 때 그때의 답과 견주어 보면, 그사이 내 마음이 어떻게 달라졌는지 보입니다.</p>
+      <p>마음에 와닿지 않거나 오늘 읽기에 버거운 문장이라면 ‘다른 문장 보기’를 눌러 넘기세요. 모든 문장에 고개를 끄덕일 필요는 없습니다.</p>
+    </div>
+    <p class="today-note">문장은 티아우바 메시지를 코스비바가 쉬운 말로 풀어 정리한 것이며, 원문을 그대로 옮긴 인용이 아닙니다. 열네 문장이 날마다 하나씩 돌아가며 나옵니다.</p>
   </div>
 </section>
 
@@ -993,13 +1003,13 @@
     const YT = 'https://www.youtube.com/watch?v=';
     const lines = [
       ['나는 몸이 아니라 몸을 입고 배우는 의식입니다.', '오늘 나는 무엇을 배우려고 이 하루를 살고 있을까요?', 'NrRKBvUbIkM'],
-      ['힘든 일은 벌이 아니라, 내가 자라는 자리일 수 있습니다.', '요즘 가장 힘든 일은 나에게 무엇을 가르치고 있나요?', 'sFve6k5CNh8'],
+      ['힘든 일은 벌이 아니라, 내가 자라는 자리일 수 있습니다.', '요즘 힘든 나에게 가장 필요한 것은 무엇일까요?', 'sFve6k5CNh8'],
       ['답은 바깥보다 내 안에서 먼저 찾을 수 있습니다.', '오늘 5분만 조용히 앉아, 내 마음이 하는 말을 들어 볼까요?', 'J173dLYxSvk'],
       ['사랑은 붙잡는 것이 아니라 함께 자라는 것입니다.', '내가 아끼는 사람을 통제하려 한 적은 없었나요?', 'jUKDzQN7kF0'],
       ['많은 사람이 믿는다고 해서 다 진실은 아닙니다.', '오늘 내가 그냥 받아들인 생각 하나를 다시 따져 볼까요?', 'qWkqPWGNi5c'],
       ['잃는 것은 끝이 아니라, 새로운 것이 들어올 자리입니다.', '최근에 잃은 것이 남겨 준 빈자리에는 무엇이 들어올 수 있을까요?', 'aZQHdy82ENE'],
       ['한 사람의 마음이 바뀌면 세상도 그만큼 바뀝니다.', '오늘 내가 세상에 보탤 수 있는 작은 친절은 무엇일까요?', 'QJjBJ43vGa8'],
-      ['자유로운 선택에는 그 결과를 품는 책임이 따릅니다.', '남 탓을 하고 싶었던 일에서 내 몫은 무엇이었을까요?', '2scDSQ0auck'],
+      ['자유로운 선택에는 그 결과를 품는 책임이 따릅니다.', '오늘 내가 스스로 고른 일은 무엇이었나요?', '2scDSQ0auck'],
       ['용서는 상대를 위한 것이 아니라 나를 풀어 주는 일입니다.', '아직 마음속에 묶어 둔 사람이 있나요?', 'jUKDzQN7kF0'],
       ['오늘 하루도 의식이 자라는 수업입니다.', '오늘 겪은 일 중 가장 배울 게 많았던 순간은 언제였나요?', 'aZQHdy82ENE'],
       ['고요해질 때 비로소 들리는 목소리가 있습니다.', '휴대폰을 내려놓고 하루 중 고요한 시간을 만들 수 있을까요?', 'MOta5n2b7yw'],
