@@ -1,7 +1,7 @@
 // Copies the static site into dist/ (same file list as the GitHub Actions workflow).
 import { cpSync, existsSync, mkdirSync, rmSync, statSync } from "node:fs";
 
-const files = ["index.html", "guide.html", "meditation-purpose.html", "feelings-and-mind.html", "information-and-mind.html", "fear-and-control.html", "privacy.html", "ads.txt", "robots.txt", "sitemap.xml"];
+const files = ["index.html", "guide.html", "meditation-purpose.html", "feelings-and-mind.html", "information-and-mind.html", "fear-and-control.html", "crowd-and-self.html", "privacy.html", "ads.txt", "robots.txt", "sitemap.xml"];
 
 rmSync("dist", { recursive: true, force: true });
 mkdirSync("dist");
